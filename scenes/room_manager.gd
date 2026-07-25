@@ -35,7 +35,7 @@ func _dungeon_builder() -> void:
 				dungeon[x].append(roomtypes.START)
 			else: 
 				dungeon[x].append(roomtypes.EMPTY)
-	_dungeon_pattren(startRoomPos)
+	_dungeon_pattren(startRoomPos,0)
 	
 	
 func _print_dungeon() -> void:
@@ -47,60 +47,35 @@ func _print_dungeon() -> void:
 			temp += str(dungeon[x][y])
 	print(temp)
 	
-func _dungeon_pattren(startPos : Vector2i ) -> void:
-	var current_room : Vector2i = startPos
-	var new_room_position : Vector2i = Vector2.ZERO
-	var rooms_count : int = 0
-	var next_room_direction : int = -1
-	var previous_room_direction : int = -1
-	var current_room_type = roomtypes.ROOM
-	var valid_pos : bool
+func _dungeon_pattren(currentRoom : Vector2i ,count : int) -> bool:
+	var previous_direction : Vector2i = Vector2i.ZERO
+	var current_room : Vector2i = currentRoom
+	var rooms_count : int = count
+	var next_room_pos : Vector2i
+	var room_direction : Vector2i
 	
-	while rooms_count != rooms_max_count :
-		print("Outer loop")
-		valid_pos = false
-		while next_room_direction in range(4) or not valid_pos :
-			print("Inner loop")
-			if attempts > 100 : 
-				push_error("Couldnt find a valid tile")
-				break
-			attempts += 1
-			
-			next_room_direction = randi_range(directions.UP,directions.RIGHT)
-			new_room_position = current_room + DirectionVectors[next_room_direction]
-			
-			if new_room_position.x >= _dimensions.x or new_room_position.x < 0 or new_room_position.y >= _dimensions.y or new_room_position.y < 0 :
-				valid_pos = false
-				print("check one")
-			else: 
-				valid_pos = true
-				print("check two")
-			if valid_pos:
-				if dungeon[new_room_position.x][new_room_position.y] != roomtypes.EMPTY:
-					valid_pos = false
-					print("check three")
-			var temp = next_room_direction + 2
-			if temp > 3:
-				temp -= 4
-				print("print four")
-			if previous_room_direction == temp :
-				valid_pos = false
-				
-			#four lock check
-			var tiles_count : int = 0
-			for i in range(4):
-				var tiles_check_pos : Vector2 = current_room + DirectionVectors[i]
-				if tiles_check_pos.x >= _dimensions.x or tiles_check_pos.x < 0 or tiles_check_pos.y >= _dimensions.y or tiles_check_pos.y < 0:
-					tiles_count += 1
-				else:
-					if dungeon[tiles_check_pos.x][tiles_check_pos.y] != roomtypes.EMPTY :
-						tiles_count += 1
-			if tiles_count == 4 :
-				print("lock")
-				get_tree().paused = true
-		if rooms_count == rooms_max_count - 1 :
-			current_room_type = roomtypes.END
-		dungeon[new_room_position.x][new_room_position.y] = current_room_type
-		previous_room_direction = next_room_direction
-		current_room = new_room_position
-		rooms_count += 1
+	room_direction = DirectionVectors[randi_range(0,3)]
+	next_room_pos = current_room + room_direction
+	previous_direction = next_room_pos - current_room
+	
+	print("attempt : ",rooms_count)
+	print(currentRoom)
+	print(previous_direction)
+	if rooms_count == rooms_max_count :
+		return false
+	if (next_room_pos.x >= _dimensions.x or next_room_pos.x < 0 or next_room_pos.y >= _dimensions.y or next_room_pos.y < 0) and room_direction == previous_direction :
+		return false
+	if dungeon[next_room_pos.x][next_room_pos.y] != 0:
+		return false
+	if not _dungeon_pattren(next_room_pos,rooms_count + 1) :
+		dungeon[currentRoom.x][currentRoom.y] = roomtypes.EMPTY
+		_dungeon_pattren(currentRoom,rooms_count - 1 )
+		return false
+	else :
+		if rooms_count == rooms_max_count - 1:
+			dungeon[next_room_pos.x][next_room_pos.y] = roomtypes.END
+			return false
+		else:
+			dungeon[next_room_pos.x][next_room_pos.y] = roomtypes.ROOM
+			_dungeon_pattren(next_room_pos,rooms_count + 1)
+			return true
