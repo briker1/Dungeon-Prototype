@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c6rk7xebutyud"]
+
+[ext_resource type="Script" uid="uid://c4tjul6mkmled" path="res://scenes/room_manager.gd" id="1_o5qli"]
+
+[node name="main" type="Node" unique_id=1586177422]
+
+[node name="roomManager" type="Node3D" parent="." unique_id=660258771]
+script = ExtResource("1_o5qli")
+
+[node name="Start position" type="Marker3D" parent="roomManager" unique_id=1293048607]
+
+[node name="rooms" type="Node3D" parent="roomManager" unique_id=945340108]
