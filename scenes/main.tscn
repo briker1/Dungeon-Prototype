@@ -6,6 +6,11 @@
 
 [node name="roomManager" type="Node3D" parent="." unique_id=660258771]
 script = ExtResource("1_o5qli")
+_dimensions = null
+_branches = null
+branche_size = null
+rooms_max_count = null
+rooms_folder = null
 
 [node name="Start position" type="Marker3D" parent="roomManager" unique_id=1293048607]
 

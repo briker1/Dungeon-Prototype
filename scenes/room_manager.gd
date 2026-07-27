@@ -1,14 +1,20 @@
 extends Node3D
 
-@export var _dimensions : Vector2i = Vector2i(5,7)
+@export var _dimensions : Vector2i = Vector2i(15,15)
 @export var _branches : int = 3
-@export var branche_size : Vector2i = Vector2i(1,7)
-var dungeon : Array 
-@export var rooms_max_count : int = 10
-var attempts = 0
+@export var branche_size : Vector2i = Vector2i(1,4)
+@export var rooms_max_count : int = 20
 
+@onready var rooms_start_pos = $rooms
+
+@export var rooms_folder : String = "res://scenes/rooms/"
+var room_scenes : Array 
 var branch_candidates : Array
 var rng = RandomNumberGenerator.new()
+var attempts = 0
+var dungeon : Array 
+
+const ROOMOFFSET = 20
 
 enum roomtypes {
 	EMPTY , ROOM , START , END
@@ -27,9 +33,15 @@ var DirectionVectors = [
 var startRoomPos : Vector2i
 
 func _ready() -> void:
-	print("seed : ",rng.seed) 
+	#resource loading 
+	room_scenes = _room_loader(rooms_folder,"tscn")
+	print("seed : ",rng.seed)
+	for scene in room_scenes:
+		print(scene.resource_path) 
 	_dungeon_builder()
 	_print_dungeon()
+	print(dungeon)
+	_map_translation()
 
 func _dungeon_builder() -> void:
 	startRoomPos.x = rng.randi_range(0,_dimensions.x - 1)
@@ -107,4 +119,61 @@ func _branches_create() -> void:
 			branches_created += 1
 		else:
 			branch_candidates.erase(canidate)
+			
+func _map_translation() -> void:
+		var room
+		var current_position : Vector2 = Vector2(rooms_start_pos.position.x,rooms_start_pos.position.z)
+		var room_placed : bool = false
+		
+		for x in range(dungeon.size()):
+			current_position.y = rooms_start_pos.position.z
+			for y in range(dungeon[x].size()):
+				room_placed = false
+				if dungeon[x][y]:
+					var needed_room = _neighbors_detection(Vector2i(x,y))
+					#finding the needed room
 	
+					for room_model in room_scenes:
+						if room_placed:
+							break
+						room = room_model.instantiate()
+						for i in 4:
+							if room.current_direction == needed_room:
+								room.position = Vector3(current_position.x,0,current_position.y)
+								room_placed = true
+								rooms_start_pos.add_child(room)
+								break
+							room.current_direction = Vector4i(
+								room.current_direction.w,
+								room.current_direction.x,
+								room.current_direction.y,
+								room.current_direction.z
+							)
+							room.rotate_y(PI / 2)
+				current_position.y += ROOMOFFSET
+			current_position.x += ROOMOFFSET
+		
+		
+func _neighbors_detection(Current_room : Vector2i) -> Vector4i:
+	var check_direction : Vector2i = Vector2i(0,1)
+	var next_room : Vector2i
+	var room_neigbors : Vector4i = Vector4i.ZERO
+	var neighbor_pos : Vector4i = Vector4i(1,0,0,0)
+	for i in 4:
+		next_room = Current_room + check_direction
+		if not (next_room.x >= _dimensions.x or next_room.x < 0 or next_room.y >= _dimensions.y or next_room.y < 0) and str(dungeon[next_room.x][next_room.y]) != str(0):
+			room_neigbors += neighbor_pos
+		neighbor_pos = Vector4i(neighbor_pos.w,neighbor_pos.x,neighbor_pos.y,neighbor_pos.z)
+		check_direction = Vector2i(check_direction.y,-check_direction.x)
+	return room_neigbors
+
+
+
+func _room_loader(path : String,extension : String) -> Array:
+	var rooms_array : Array = []
+	var dir = ResourceLoader.list_directory(path)
+	for file_name in dir:
+		if file_name.get_extension() == extension:
+			var file_path : String = path + file_name
+			rooms_array.append(load(file_path))
+	return rooms_array
