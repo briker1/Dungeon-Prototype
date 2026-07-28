@@ -1,17 +1,16 @@
 [gd_scene format=3 uid="uid://c6rk7xebutyud"]
 
+[ext_resource type="Script" uid="uid://yesjs7ixkfo3" path="res://scenes/main.gd" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://c4tjul6mkmled" path="res://scenes/room_manager.gd" id="1_o5qli"]
 
 [node name="main" type="Node" unique_id=1586177422]
+script = ExtResource("1_0wfyh")
 
 [node name="roomManager" type="Node3D" parent="." unique_id=660258771]
 script = ExtResource("1_o5qli")
-_dimensions = null
-_branches = null
-branche_size = null
-rooms_max_count = null
-rooms_folder = null
 
 [node name="Start position" type="Marker3D" parent="roomManager" unique_id=1293048607]
 
 [node name="rooms" type="Node3D" parent="roomManager" unique_id=945340108]
+
+[connection signal="Map_generated" from="roomManager" to="." method="_on_room_manager_map_generated"]

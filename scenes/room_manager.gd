@@ -6,6 +6,9 @@ extends Node3D
 @export var rooms_max_count : int = 20
 
 @onready var rooms_start_pos = $rooms
+@onready var spawn_point_scene = load("res://scenes/spawn_point.tscn")
+
+signal Map_generated
 
 @export var rooms_folder : String = "res://scenes/rooms/"
 var room_scenes : Array 
@@ -33,6 +36,7 @@ var DirectionVectors = [
 var startRoomPos : Vector2i
 
 func _ready() -> void:
+	print("objects :", Performance.get_monitor(Performance.OBJECT_COUNT))
 	#resource loading 
 	room_scenes = _room_loader(rooms_folder,"tscn")
 	print("seed : ",rng.seed)
@@ -42,6 +46,8 @@ func _ready() -> void:
 	_print_dungeon()
 	print(dungeon)
 	_map_translation()
+	print("objects :", Performance.get_monitor(Performance.OBJECT_COUNT))
+	Map_generated.emit()
 
 func _dungeon_builder() -> void:
 	startRoomPos.x = rng.randi_range(0,_dimensions.x - 1)
@@ -141,6 +147,11 @@ func _map_translation() -> void:
 							if room.current_direction == needed_room:
 								room.position = Vector3(current_position.x,0,current_position.y)
 								room_placed = true
+								if dungeon[x][y] == "S":
+									var spawnPoint = spawn_point_scene.instantiate()
+									spawnPoint.position = room.position
+									spawnPoint.position.y += 1
+									rooms_start_pos.add_child(spawnPoint)
 								rooms_start_pos.add_child(room)
 								break
 							room.current_direction = Vector4i(
@@ -150,6 +161,8 @@ func _map_translation() -> void:
 								room.current_direction.z
 							)
 							room.rotate_y(PI / 2)
+					if not room_placed:
+						room.free()
 				current_position.y += ROOMOFFSET
 			current_position.x += ROOMOFFSET
 		

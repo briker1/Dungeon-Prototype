@@ -45,6 +45,8 @@ shadow_mesh = SubResource("ArrayMesh_agbnv")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqiek"]
 albedo_texture = ExtResource("2_qslri")
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_dfqe2"]
+
 [node name="ThreeWay" type="StaticBody3D" unique_id=1215107803]
 script = ExtResource("1_qslri")
 
@@ -54,3 +56,6 @@ transform = Transform3D(2.5, 0, 0, 0, 1, 0, 0, 0, 2.5, 0, 0, 0)
 [node name="corridor-wide-junction" type="MeshInstance3D" parent="corridor-wide-junction2" unique_id=289169096]
 mesh = SubResource("ArrayMesh_7dp6y")
 surface_material_override/0 = SubResource("StandardMaterial3D_hqiek")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1333408419]
+shape = SubResource("WorldBoundaryShape3D_dfqe2")

@@ -5,9 +5,6 @@
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_dfqe2"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_dfqe2"]
-size = Vector3(1, 5, 6)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_icxef"]
 resource_name = "colormap"
 cull_mode = 2
@@ -51,54 +48,6 @@ script = ExtResource("1_fn815")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1931007189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0061311275, 0)
 shape = SubResource("WorldBoundaryShape3D_dfqe2")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=907376024]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 4.5)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=317542737]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.4442983, 2, 9.5)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=670647394]
-transform = Transform3D(0.7071067, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.7071067, 8, 2, 8.551305)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=747683069]
-transform = Transform3D(1.1924881e-08, 0, 1, 0, 1, 0, -1, 0, 1.1924881e-08, 4.3162317, 2, -9.82889)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="." unique_id=2049165361]
-transform = Transform3D(1, 0, -5.563627e-08, 0, 1, 0, 5.563627e-08, 0, 1, 9.366252, 2, -4.383336)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D7" type="CollisionShape3D" parent="." unique_id=262942804]
-transform = Transform3D(0.7071067, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, 0.7071067, 8.367537, 2, -7.82889)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D8" type="CollisionShape3D" parent="." unique_id=580066286]
-transform = Transform3D(-1, 0, 2.3849761e-08, 0, 1, 0, -2.3849761e-08, 0, -1, -9.912052, 2, -4.500502)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D9" type="CollisionShape3D" parent="." unique_id=1320673512]
-transform = Transform3D(6.756115e-08, 0, 1, 0, 1, 0, -1, 0, 6.756115e-08, -4.4734535, 2, -9.715748)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D10" type="CollisionShape3D" parent="." unique_id=1138860719]
-transform = Transform3D(-0.7071066, 0, 0.70710665, 0, 1, 0, -0.70710665, 0, -0.7071066, -9.16278, 2, -8.196426)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D11" type="CollisionShape3D" parent="." unique_id=2066449355]
-transform = Transform3D(-3.577464e-08, 0, -1, 0, 1, 0, 1, 0, -3.577464e-08, -4.4790115, 2, 9.630605)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D12" type="CollisionShape3D" parent="." unique_id=522331609]
-transform = Transform3D(-1, 0, 7.9486036e-08, 0, 1, 0, -7.9486036e-08, 0, -1, -9.479012, 2, 4.837424)
-shape = SubResource("BoxShape3D_dfqe2")
-
-[node name="CollisionShape3D13" type="CollisionShape3D" parent="." unique_id=110326604]
-transform = Transform3D(-0.70710665, 0, -0.7071066, 0, 1, 0, 0.7071066, 0, -0.70710665, -7.8549314, 2, 8.074918)
-shape = SubResource("BoxShape3D_dfqe2")
 
 [node name="template-floor2" type="Node3D" parent="." unique_id=2036299171]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0)
