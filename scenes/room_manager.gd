@@ -146,12 +146,15 @@ func _map_translation() -> void:
 						for i in 4:
 							if room.current_direction == needed_room:
 								room.position = Vector3(current_position.x,0,current_position.y)
+								_add_waypoint(room.position)
 								room_placed = true
 								if dungeon[x][y] == "S":
 									var spawnPoint = spawn_point_scene.instantiate()
 									spawnPoint.position = room.position
 									spawnPoint.position.y += 1
 									rooms_start_pos.add_child(spawnPoint)
+								else:
+									_add_enemy(room.position)
 								rooms_start_pos.add_child(room)
 								break
 							room.current_direction = Vector4i(
@@ -190,3 +193,15 @@ func _room_loader(path : String,extension : String) -> Array:
 			var file_path : String = path + file_name
 			rooms_array.append(load(file_path))
 	return rooms_array
+	
+func _add_enemy(pos : Vector3) -> void:
+	var enemy_scene : PackedScene = load("res://scenes/enemies/enemy.tscn")
+	var enemy_pos : Vector3 = Vector3(pos.x,1,pos.z)
+	
+	var enemy = enemy_scene.instantiate()
+	enemy.position = enemy_pos
+	$"..".add_child.call_deferred(enemy)
+func _add_waypoint(pos : Vector3) -> void:
+	var waypoint = Marker3D.new()
+	waypoint.position = pos
+	$"../Waypoints".add_child(waypoint)

@@ -10,7 +10,6 @@ func _ready() -> void:
 	for child in get_children():
 		if child is State:
 			child.state_machine = self
-	print("HERE STATEMACHINE READY")
 	if initial_state:
 		current_state = initial_state
 		current_state.enter()
@@ -26,7 +25,7 @@ func _process(delta: float) -> void:
 func transation_to(target_state: State) -> void:
 	if current_state == target_state:
 		return
-	print("HERE MACHINE TRANSITION")
+		
 	current_state.exit()
 	current_state = target_state
 	current_state.enter()

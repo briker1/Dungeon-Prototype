@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://wp4d73ylin3a" path="res://scenes/rooms/test_room.gd" id="1_fn815"]
 [ext_resource type="Material" uid="uid://ye53vssd1wwx" path="res://scenes/rooms/Roomsdefault.tres" id="2_hqiek"]
-
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_dfqe2"]
+[ext_resource type="NavigationMesh" uid="uid://bd10yhfedw1ks" path="res://scenes/rooms/NavMeshes/FourWayRoom.tres" id="3_t40m5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_icxef"]
 resource_name = "colormap"
@@ -42,16 +41,22 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_vmq2u")
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t40m5"]
+points = PackedVector3Array(2.0317461, 0.031746034, 2.0317461, -2.0317461, -0.031746034, -2.0317461, -2.0317461, 0.031746034, -2.0317461, 2.0317461, -0.031746034, -2.0317461, -2.0317461, -0.031746034, 2.0317461, -2.0317461, 0.031746034, 2.0317461, 2.0317461, 0.031746034, -2.0317461, 2.0317461, -0.031746034, 2.0317461)
+
 [node name="FourWayRoom" type="StaticBody3D" unique_id=1560425978]
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("1_fn815")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1931007189]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0061311275, 0)
-shape = SubResource("WorldBoundaryShape3D_dfqe2")
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=616448879]
+navigation_mesh = ExtResource("3_t40m5")
 
-[node name="template-floor2" type="Node3D" parent="." unique_id=2036299171]
+[node name="template-floor" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=817469919]
 transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0)
-
-[node name="template-floor" type="MeshInstance3D" parent="template-floor2" unique_id=817469919]
 mesh = SubResource("ArrayMesh_jci6g")
 surface_material_override/0 = ExtResource("2_hqiek")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=202680474]
+transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_t40m5")

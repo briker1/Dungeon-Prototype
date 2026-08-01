@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4hmesfxwsa3i"]
 
 [ext_resource type="Script" uid="uid://dsrc7tqa30pxl" path="res://scenes/enemies/enemy.gd" id="1_jt03m"]
+[ext_resource type="Script" uid="uid://c8ovllujfvgp0" path="res://scenes/enemies/state_machine.gd" id="2_jt03m"]
 [ext_resource type="Script" uid="uid://baxioj275scd8" path="res://scenes/enemies/idle_state.gd" id="3_n7575"]
 [ext_resource type="Script" uid="uid://dngf441ok73fa" path="res://scenes/enemies/patrol_state.gd" id="4_jt03m"]
 [ext_resource type="Script" uid="uid://cm6pr6dpffuw4" path="res://scenes/enemies/chases_state.gd" id="5_qch6t"]
@@ -20,13 +21,80 @@ albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jd7vi"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_jd7vi"]
-radius = 0.6675428
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dfqe2"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dfqe2"]
-radius = 10.925684
+radius = 15.0
+
+[sub_resource type="Animation" id="Animation_p7w77"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackRange/CollisionShape3D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k4gvh"]
+_data = {
+&"RESET": SubResource("Animation_p7w77")
+}
+
+[sub_resource type="Animation" id="Animation_jt03m"]
+resource_name = "attack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AttackRange/CollisionShape3D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StateMachine/AttackState")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack_finished"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_qch6t"]
+
+[sub_resource type="Animation" id="Animation_n7575"]
+
+[sub_resource type="Animation" id="Animation_tihwb"]
+
+[sub_resource type="Animation" id="Animation_y5th1"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p7w77"]
+_data = {
+&"attack": SubResource("Animation_jt03m"),
+&"idle": SubResource("Animation_qch6t"),
+&"run": SubResource("Animation_n7575"),
+&"stagger": SubResource("Animation_tihwb"),
+&"walk": SubResource("Animation_y5th1")
+}
 
 [node name="enemy" type="CharacterBody3D" unique_id=2132827290]
+collision_layer = 2
+collision_mask = 4
 script = ExtResource("1_jt03m")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=413090026]
@@ -36,7 +104,7 @@ mesh = SubResource("CapsuleMesh_jd7vi")
 surface_material_override/0 = SubResource("StandardMaterial3D_fewl3")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D" unique_id=1456460712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028839111, 0.6555481, 0.20507813)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028839111, 0.6555481, -0.2045244)
 mesh = SubResource("BoxMesh_dfqe2")
 surface_material_override/0 = SubResource("StandardMaterial3D_h2gao")
 
@@ -45,7 +113,9 @@ shape = SubResource("CapsuleShape3D_jd7vi")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=830214928]
 
-[node name="StateMachine" type="Node" parent="." unique_id=1009384782]
+[node name="StateMachine" type="Node" parent="." unique_id=1009384782 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_jt03m")
+initial_state = NodePath("IdleState")
 
 [node name="IdleState" type="Node" parent="StateMachine" unique_id=845318436]
 script = ExtResource("3_n7575")
@@ -64,11 +134,16 @@ script = ExtResource("7_n7575")
 
 [node name="AttackRange" type="Area3D" parent="." unique_id=1102197121]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=510863809]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7910286)
-shape = SubResource("SphereShape3D_jd7vi")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=652261768]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1)
+shape = SubResource("CapsuleShape3D_dfqe2")
+disabled = true
 
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1048347798]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1641493628]
 shape = SubResource("SphereShape3D_dfqe2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1106461556]
+libraries/ = SubResource("AnimationLibrary_k4gvh")
+libraries/enemy = SubResource("AnimationLibrary_p7w77")

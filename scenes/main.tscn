@@ -13,4 +13,6 @@ script = ExtResource("1_o5qli")
 
 [node name="rooms" type="Node3D" parent="roomManager" unique_id=945340108]
 
+[node name="Waypoints" type="Node3D" parent="." unique_id=125647700]
+
 [connection signal="Map_generated" from="roomManager" to="." method="_on_room_manager_map_generated"]
