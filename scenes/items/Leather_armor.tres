@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Armor" format=3 uid="uid://pnypv7t03flp"]
+
+[ext_resource type="Script" uid="uid://djb81k6x0k6g6" path="res://scenes/items/Helmet.gd" id="1_2jjbo"]
+
+[resource]
+script = ExtResource("1_2jjbo")
+defenseBonus = 20
+item_name = "Leather_armor"
+quantity = 1
+item_max_stack = 1
+metadata/_custom_type_script = "uid://djb81k6x0k6g6"

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dr0le28fk22u5"]
+
+[ext_resource type="Script" uid="uid://326452jb12u8" path="res://scenes/Components/inventory_component.gd" id="1_4j83b"]
+
+[node name="InventoryComponent" type="Node" unique_id=524616969]
+script = ExtResource("1_4j83b")

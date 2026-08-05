@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://lqi6vdkmv3cl"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_jd7vi"]
+size = Vector3(1, 20, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfqe2"]
+albedo_color = Color(1, 0, 0, 1)
+
+[node name="END DOOR" type="Node3D" unique_id=1975177645]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=655711322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+mesh = SubResource("PrismMesh_jd7vi")
+surface_material_override/0 = SubResource("StandardMaterial3D_dfqe2")

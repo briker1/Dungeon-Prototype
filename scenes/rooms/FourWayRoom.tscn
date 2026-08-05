@@ -1,48 +1,36 @@
-[gd_scene format=4 uid="uid://c340lxtfhq76q"]
+[gd_scene format=3 uid="uid://c340lxtfhq76q"]
 
 [ext_resource type="Script" uid="uid://wp4d73ylin3a" path="res://scenes/rooms/test_room.gd" id="1_fn815"]
-[ext_resource type="Material" uid="uid://ye53vssd1wwx" path="res://scenes/rooms/Roomsdefault.tres" id="2_hqiek"]
-[ext_resource type="NavigationMesh" uid="uid://bd10yhfedw1ks" path="res://scenes/rooms/NavMeshes/FourWayRoom.tres" id="3_t40m5"]
+[ext_resource type="Texture2D" uid="uid://8vn8nvk4ogou" path="res://assets/models/texture_01.png" id="2_hqiek"]
+[ext_resource type="PackedScene" uid="uid://2xuwix6r1wll" path="res://scenes/items/leather_armor.tscn" id="3_t40m5"]
+[ext_resource type="Script" uid="uid://djb81k6x0k6g6" path="res://scenes/items/Helmet.gd" id="4_xjpui"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_icxef"]
-resource_name = "colormap"
-cull_mode = 2
-metadata/_gltf_primary_texture_coord = 0
+[sub_resource type="NavigationMesh" id="NavigationMesh_hqiek"]
+vertices = PackedVector3Array(-10, 0.52, -10, -10, 0.52, 10, 10, 0.52, 10, 10, 0.52, -10)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_height = 0.01
+agent_radius = 0.0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_vmq2u"]
-_surfaces = [{
-"aabb": AABB(-2, 0, -2, 4, 1e-05, 4),
-"format": 34896613377,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAQAAAAIAAwACAAAAAgADAAAA"),
-"name": "colormap",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 4,
-"vertex_data": PackedByteArray("AAAAAAAAAAD//wAAAAAAAP//AAD//wAAAAAAAP//AAA=")
-}]
-blend_shape_mode = 0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2gao"]
+albedo_texture = ExtResource("2_hqiek")
+normal_scale = 16.0
+uv1_triplanar = true
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_jci6g"]
-resource_name = "template-floor_template-floor"
-_surfaces = [{
-"aabb": AABB(-2, 0, -2, 4, 1e-05, 4),
-"attribute_data": PackedByteArray("t164PkchuD5HIUcBt15HAUchuD63Xrg+RyFHAbdeRwE="),
-"format": 34896613399,
-"index_count": 12,
-"index_data": PackedByteArray("AAABAAIAAgADAAAABAAFAAYABwAGAAUA"),
-"material": SubResource("StandardMaterial3D_icxef"),
-"name": "colormap",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 8,
-"vertex_data": PackedByteArray("AAAAAAAA/////wAAAAD/////AAD/////AAAAAP///////wAAAAAAAAAAAAAAAAAA//8AAP//AAAAAAAA//8AAP9//7//f/+//3//v/9//7//f/8//3//P/9//z//f/8/")
-}]
-blend_shape_mode = 0
-shadow_mesh = SubResource("ArrayMesh_vmq2u")
+[sub_resource type="BoxMesh" id="BoxMesh_t40m5"]
+material = SubResource("StandardMaterial3D_h2gao")
+size = Vector3(20, 1, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t40m5"]
-points = PackedVector3Array(2.0317461, 0.031746034, 2.0317461, -2.0317461, -0.031746034, -2.0317461, -2.0317461, 0.031746034, -2.0317461, 2.0317461, -0.031746034, -2.0317461, -2.0317461, -0.031746034, 2.0317461, -2.0317461, 0.031746034, 2.0317461, 2.0317461, 0.031746034, -2.0317461, 2.0317461, -0.031746034, 2.0317461)
+[sub_resource type="Resource" id="Resource_7iflq"]
+script = ExtResource("4_xjpui")
+defenseBonus = 70
+item_name = "Leather armor GOLD"
+quantity = 1
+rarity = 4
+item_max_stack = 1
+metadata/_custom_type_script = "uid://djb81k6x0k6g6"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t40m5"]
+size = Vector3(20, 1, 20)
 
 [node name="FourWayRoom" type="StaticBody3D" unique_id=1560425978]
 collision_layer = 4
@@ -50,13 +38,19 @@ collision_mask = 0
 script = ExtResource("1_fn815")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=616448879]
-navigation_mesh = ExtResource("3_t40m5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+navigation_mesh = SubResource("NavigationMesh_hqiek")
 
-[node name="template-floor" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=817469919]
-transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0)
-mesh = SubResource("ArrayMesh_jci6g")
-surface_material_override/0 = ExtResource("2_hqiek")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=1644869805]
+mesh = SubResource("BoxMesh_t40m5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=202680474]
-transform = Transform3D(5, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0)
-shape = SubResource("ConvexPolygonShape3D_t40m5")
+[node name="Leather_armor" parent="NavigationRegion3D" unique_id=939642297 instance=ExtResource("3_t40m5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Leather_armor2" parent="NavigationRegion3D" unique_id=857600519 instance=ExtResource("3_t40m5")]
+transform = Transform3D(0.9998449, 0.016949078, 0.0047838795, -0.016981876, 0.999832, 0.006900703, -0.0046661203, -0.0069808685, 0.9999647, 5, 1, 0)
+resource_refrence = SubResource("Resource_7iflq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1273733871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_t40m5")

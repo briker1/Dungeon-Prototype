@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bmcgdk8e018h2"]
+
+[ext_resource type="Script" uid="uid://cs2aqeeprhru0" path="res://scenes/Components/hit_boxcomponent.gd" id="1_56hcd"]
+
+[node name="HitBoxcomponent" type="Area3D" unique_id=880138704]
+script = ExtResource("1_56hcd")

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bv7tu2jg6lv8"]
+
+[ext_resource type="Script" uid="uid://cujp64lnev6ly" path="res://scenes/Components/world_item.gd" id="1_kuslf"]
+[ext_resource type="Script" uid="uid://b3k83qdbn0f43" path="res://scenes/Components/item.gd" id="2_yex6d"]
+[ext_resource type="Shader" uid="uid://clnwhuv1txgeu" path="res://scenes/Components/world_item2.gdshader" id="3_mvr5o"]
+
+[sub_resource type="Resource" id="Resource_i52lj"]
+script = ExtResource("2_yex6d")
+item_name = "Sword"
+quantity = 1
+rarity = 3
+item_max_stack = 1
+metadata/_custom_type_script = "uid://b3k83qdbn0f43"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jd7vi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3q5yh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2gao"]
+render_priority = 0
+shader = ExtResource("3_mvr5o")
+shader_parameter/outline_color = Color(1, 0.95, 1, 1)
+shader_parameter/thickness = 0.04
+shader_parameter/outline_energy = 1.0
+shader_parameter/outline_transparency = 1.0
+shader_parameter/merge_group = false
+shader_parameter/merge_depth_range = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhb7d"]
+next_pass = SubResource("ShaderMaterial_h2gao")
+
+[node name="Test" type="Area3D" unique_id=1701406293]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_kuslf")
+resource_refrence = SubResource("Resource_i52lj")
+metadata/_custom_type_script = "uid://cujp64lnev6ly"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1611042237]
+shape = SubResource("SphereShape3D_jd7vi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=771861419]
+mesh = SubResource("BoxMesh_3q5yh")
+surface_material_override/0 = SubResource("StandardMaterial3D_xhb7d")

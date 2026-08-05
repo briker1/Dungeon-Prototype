@@ -7,6 +7,15 @@
 [ext_resource type="Script" uid="uid://dh35gh78fc6d7" path="res://scenes/Player/jump_state.gd" id="5_uxo23"]
 [ext_resource type="Script" uid="uid://bme8iyi711ouk" path="res://scenes/Player/attack_state.gd" id="6_n7rn1"]
 [ext_resource type="Script" uid="uid://rixdl0lc3335" path="res://scenes/Player/falling_state.gd" id="7_a06cl"]
+[ext_resource type="PackedScene" uid="uid://bry5501v8sboq" path="res://scenes/Components/health_component.tscn" id="8_wwtew"]
+[ext_resource type="PackedScene" uid="uid://4qdc8ta5khtk" path="res://scenes/Components/hurt_boxcomponent.tscn" id="9_uxo23"]
+[ext_resource type="Script" uid="uid://cs2aqeeprhru0" path="res://scenes/Components/hit_boxcomponent.gd" id="10_uxo23"]
+[ext_resource type="Script" uid="uid://326452jb12u8" path="res://scenes/Components/inventory_component.gd" id="11_7tfl1"]
+[ext_resource type="PackedScene" uid="uid://de7xkej33gqyy" path="res://scenes/Components/pick_up_component.tscn" id="12_jxtnq"]
+[ext_resource type="PackedScene" uid="uid://c0gv6ts8ckr5t" path="res://scenes/Ui/inventory.tscn" id="13_jxtnq"]
+[ext_resource type="Script" uid="uid://bu250qabelhyj" path="res://scenes/Player/ui_manager.gd" id="13_t6q27"]
+[ext_resource type="PackedScene" uid="uid://bxgxacoqvepqj" path="res://scenes/Components/stats_component.tscn" id="15_wyey8"]
+[ext_resource type="PackedScene" uid="uid://3rpdsy4ry3ph" path="res://scenes/Components/equipement_component.tscn" id="16_1bwnf"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jd7vi"]
 
@@ -21,7 +30,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AttackCollision:disabled")
+tracks/0/path = NodePath("HitBoxcomponent/CollisionShape3D:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -36,7 +45,7 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AttackCollision:disabled")
+tracks/0/path = NodePath("HitBoxcomponent/CollisionShape3D:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -66,12 +75,17 @@ _data = {
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jd7vi"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dfqe2"]
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_dfqe2"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h2gao"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fewl3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jd7vi"]
+radius = 3.236686
+
 [node name="Player" type="CharacterBody3D" unique_id=29221866 groups=["player"]]
-collision_mask = 15
+collision_mask = 6
 script = ExtResource("1_hvfru")
 
 [node name="Model" type="Node3D" parent="." unique_id=563307424]
@@ -109,10 +123,6 @@ libraries/ = SubResource("AnimationLibrary_uxo23")
 [node name="collision" type="CollisionShape3D" parent="." unique_id=1182211645]
 shape = SubResource("CapsuleShape3D_jd7vi")
 
-[node name="AttackCollision" type="CollisionShape3D" parent="." unique_id=410776951]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6221291, 0.30456436, -1.0459305)
-shape = SubResource("CapsuleShape3D_dfqe2")
-
 [node name="Camera" type="Node3D" parent="." unique_id=49594462]
 
 [node name="Camera y" type="Node3D" parent="Camera" unique_id=1543653485]
@@ -124,3 +134,55 @@ shape = SubResource("BoxShape3D_dfqe2")
 spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="Camera/Camera y/Camera x/SpringArm3D" unique_id=293833838]
+
+[node name="HealthComponent" parent="." unique_id=1479215346 instance=ExtResource("8_wwtew")]
+
+[node name="HurtBoxcomponent" parent="." unique_id=247527244 node_paths=PackedStringArray("Health") instance=ExtResource("9_uxo23")]
+collision_layer = 16
+collision_mask = 128
+Health = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBoxcomponent" unique_id=1314942132]
+shape = SubResource("CapsuleShape3D_h2gao")
+
+[node name="HitBoxcomponent" type="Area3D" parent="." unique_id=125931057 node_paths=PackedStringArray("stats")]
+collision_layer = 64
+collision_mask = 32
+script = ExtResource("10_uxo23")
+stats = NodePath("../StatsComponent")
+metadata/_custom_type_script = "uid://cs2aqeeprhru0"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxcomponent" unique_id=1023587442]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -1)
+shape = SubResource("CapsuleShape3D_fewl3")
+
+[node name="InventoryComponent" type="Node" parent="." unique_id=920332467]
+script = ExtResource("11_7tfl1")
+metadata/_custom_type_script = "uid://326452jb12u8"
+
+[node name="PickUpComponent" parent="." unique_id=857978340 node_paths=PackedStringArray("inventory") instance=ExtResource("12_jxtnq")]
+collision_mask = 8
+inventory = NodePath("../InventoryComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PickUpComponent" unique_id=1208123525]
+shape = SubResource("SphereShape3D_jd7vi")
+
+[node name="Ui manager" type="Node" parent="." unique_id=539915878]
+script = ExtResource("13_t6q27")
+
+[node name="Inventory" parent="Ui manager" unique_id=780062274 node_paths=PackedStringArray("inventory_component") instance=ExtResource("13_jxtnq")]
+inventory_component = NodePath("../../InventoryComponent")
+
+[node name="StatsComponent" parent="." unique_id=1333282585 node_paths=PackedStringArray("Equipement") instance=ExtResource("15_wyey8")]
+unique_name_in_owner = true
+Equipement = NodePath("../EquipementComponent")
+
+[node name="EquipementComponent" parent="." unique_id=1143353981 node_paths=PackedStringArray("invetory") instance=ExtResource("16_1bwnf")]
+unique_name_in_owner = true
+invetory = NodePath("../InventoryComponent")
+
+[connection signal="inventory_changed" from="InventoryComponent" to="Ui manager/Inventory" method="_on_inventory_component_inventory_changed"]
+[connection signal="Stats_update" from="StatsComponent" to="HealthComponent" method="_on_stats_component_stats_update"]
+[connection signal="Stats_update" from="StatsComponent" to="HitBoxcomponent" method="_on_stats_component_stats_update"]
+[connection signal="status_changed" from="EquipementComponent" to="EquipementComponent" method="_on_status_changed"]
+[connection signal="status_update" from="EquipementComponent" to="StatsComponent" method="_on_equipement_component_status_update"]

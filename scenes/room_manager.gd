@@ -154,7 +154,8 @@ func _map_translation() -> void:
 									spawnPoint.position.y += 1
 									rooms_start_pos.add_child(spawnPoint)
 								else:
-									_add_enemy(room.position)
+									#_add_enemy(room.position)
+									pass
 								rooms_start_pos.add_child(room)
 								break
 							room.current_direction = Vector4i(
@@ -177,7 +178,7 @@ func _neighbors_detection(Current_room : Vector2i) -> Vector4i:
 	var neighbor_pos : Vector4i = Vector4i(1,0,0,0)
 	for i in 4:
 		next_room = Current_room + check_direction
-		if not (next_room.x >= _dimensions.x or next_room.x < 0 or next_room.y >= _dimensions.y or next_room.y < 0) and str(dungeon[next_room.x][next_room.y]) != str(0):
+		if not (next_room.x >= _dimensions.x or next_room.x < 0 or next_room.y >= _dimensions.y or next_room.y < 0) and str(dungeon[next_room.x][next_room.y]) != str(roomtypes.EMPTY):
 			room_neigbors += neighbor_pos
 		neighbor_pos = Vector4i(neighbor_pos.w,neighbor_pos.x,neighbor_pos.y,neighbor_pos.z)
 		check_direction = Vector2i(check_direction.y,-check_direction.x)

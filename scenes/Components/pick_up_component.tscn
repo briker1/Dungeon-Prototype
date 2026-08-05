@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://de7xkej33gqyy"]
+
+[ext_resource type="Script" uid="uid://bdw4ngfdcdvat" path="res://scenes/Components/pick_up_component.gd" id="1_vam4m"]
+
+[node name="PickUpComponent" type="Area3D" unique_id=857978340]
+script = ExtResource("1_vam4m")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

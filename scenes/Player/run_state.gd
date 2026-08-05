@@ -19,7 +19,7 @@ func physics_update(delta: float) -> void:
 		var Needed_rot = atan2(-direction.x,-direction.z)
 		var Model = player.get_node("Model")
 		Model.rotation.y = lerp_angle(Model.rotation.y,Needed_rot,delta * turning_speed)
-		
+		player.get_node("HitBoxcomponent").rotation.y = Model.rotation.y
 	
 	if input.length() < 0.1:
 		state_machine.transation_to($"../IdleState")

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://2xuwix6r1wll"]
+
+[ext_resource type="Script" uid="uid://cujp64lnev6ly" path="res://scenes/Components/world_item.gd" id="1_ewbxo"]
+[ext_resource type="Resource" uid="uid://pnypv7t03flp" path="res://scenes/items/Leather_armor.tres" id="2_m0q2q"]
+[ext_resource type="Shader" uid="uid://clnwhuv1txgeu" path="res://scenes/Components/world_item2.gdshader" id="3_m0q2q"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_dfqe2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ofawp"]
+render_priority = 0
+shader = ExtResource("3_m0q2q")
+shader_parameter/outline_color = Color(1, 0.95, 1, 1)
+shader_parameter/thickness = 0.04
+shader_parameter/outline_energy = 1.0
+shader_parameter/outline_transparency = 1.0
+shader_parameter/merge_group = false
+shader_parameter/merge_depth_range = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0atvb"]
+next_pass = SubResource("ShaderMaterial_ofawp")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jd7vi"]
+
+[node name="Leather_armor" type="Area3D" unique_id=939642297]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_ewbxo")
+resource_refrence = ExtResource("2_m0q2q")
+metadata/_custom_type_script = "uid://cujp64lnev6ly"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1981931415]
+mesh = SubResource("TorusMesh_dfqe2")
+surface_material_override/0 = SubResource("StandardMaterial3D_0atvb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=370205479]
+shape = SubResource("SphereShape3D_jd7vi")

@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://cm6pr6dpffuw4" path="res://scenes/enemies/chases_state.gd" id="5_qch6t"]
 [ext_resource type="Script" uid="uid://b7ddrqx5e6e72" path="res://scenes/enemies/attack_state.gd" id="6_y5th1"]
 [ext_resource type="Script" uid="uid://s84kkox8ov4p" path="res://scenes/enemies/stagger_state.gd" id="7_n7575"]
+[ext_resource type="PackedScene" uid="uid://bry5501v8sboq" path="res://scenes/Components/health_component.tscn" id="8_qch6t"]
+[ext_resource type="PackedScene" uid="uid://4qdc8ta5khtk" path="res://scenes/Components/hurt_boxcomponent.tscn" id="9_y5th1"]
+[ext_resource type="PackedScene" uid="uid://bmcgdk8e018h2" path="res://scenes/Components/hit_boxcomponent.tscn" id="10_y5th1"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jd7vi"]
 
@@ -21,8 +24,6 @@ albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jd7vi"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dfqe2"]
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_dfqe2"]
 radius = 15.0
 
@@ -31,7 +32,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AttackRange/CollisionShape3D:disabled")
+tracks/0/path = NodePath("HitBoxcomponent/CollisionShape3D:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -48,31 +49,31 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_jt03m"]
 resource_name = "attack"
-tracks/0/type = "value"
+tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AttackRange/CollisionShape3D:disabled")
+tracks/0/path = NodePath("StateMachine/AttackState")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("StateMachine/AttackState")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
 "method": &"attack_finished"
 }]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBoxcomponent/CollisionShape3D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.97),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="Animation" id="Animation_qch6t"]
@@ -91,6 +92,10 @@ _data = {
 &"stagger": SubResource("Animation_tihwb"),
 &"walk": SubResource("Animation_y5th1")
 }
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dfqe2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fewl3"]
 
 [node name="enemy" type="CharacterBody3D" unique_id=2132827290]
 collision_layer = 2
@@ -132,14 +137,8 @@ script = ExtResource("6_y5th1")
 [node name="StaggerState" type="Node" parent="StateMachine" unique_id=268646160]
 script = ExtResource("7_n7575")
 
-[node name="AttackRange" type="Area3D" parent="." unique_id=1102197121]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackRange" unique_id=652261768]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -1)
-shape = SubResource("CapsuleShape3D_dfqe2")
-disabled = true
-
 [node name="DetectionArea" type="Area3D" parent="." unique_id=1048347798]
+collision_layer = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1641493628]
 shape = SubResource("SphereShape3D_dfqe2")
@@ -147,3 +146,27 @@ shape = SubResource("SphereShape3D_dfqe2")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1106461556]
 libraries/ = SubResource("AnimationLibrary_k4gvh")
 libraries/enemy = SubResource("AnimationLibrary_p7w77")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=533674513]
+enabled = false
+target_position = Vector3(0, 0, -15)
+collision_mask = 5
+
+[node name="HealthComponent" parent="." unique_id=1479215346 instance=ExtResource("8_qch6t")]
+
+[node name="HurtBoxcomponent" parent="." unique_id=247527244 node_paths=PackedStringArray("Health") instance=ExtResource("9_y5th1")]
+collision_layer = 32
+collision_mask = 64
+Health = NodePath("../HealthComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBoxcomponent" unique_id=937623017]
+shape = SubResource("CapsuleShape3D_dfqe2")
+
+[node name="HitBoxcomponent" parent="." unique_id=880138704 instance=ExtResource("10_y5th1")]
+collision_layer = 128
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxcomponent" unique_id=1987666452]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -1)
+shape = SubResource("CapsuleShape3D_fewl3")
+disabled = true

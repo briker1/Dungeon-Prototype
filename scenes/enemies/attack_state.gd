@@ -11,7 +11,7 @@ func enter() -> void:
 	enemy.velocity = Vector3.ZERO
 	
 	if player:
-		enemy.look_at(Vector3(player.global_position.x,player.global_position.y,player.global_position.z))
+		enemy.look_at(Vector3(player.global_position.x,1,player.global_position.z))
 		
 		enemy.get_node("AnimationPlayer").play("enemy/attack")
 func physics_update(delta: float) -> void:

@@ -13,7 +13,6 @@ func physics_update(delta: float) -> void:
 	player.velocity.z = lerp(player.velocity.z,0.0,delta * speed)
 
 
-
 	if input.length() > 0.1:
 		state_machine.transation_to($"../RunState")
 		return
