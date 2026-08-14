@@ -2,12 +2,29 @@
 
 [ext_resource type="Script" uid="uid://do7dx7tbqjw8o" path="res://scenes/rooms/three_way.gd" id="1_qslri"]
 [ext_resource type="Texture2D" uid="uid://8vn8nvk4ogou" path="res://assets/models/texture_01.png" id="2_qslri"]
+[ext_resource type="PackedScene" uid="uid://bmvp7l0tfd4kq" path="res://scenes/enemies/enemy_spawner.tscn" id="3_8eyp3"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_qslri"]
-vertices = PackedVector3Array(-10, 0.01999998, -10, -10, 0.01999998, 9, 10, 0.01999998, 8.75, 10, 0.01999998, -10)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
-cell_height = 0.01
-agent_radius = 0.0
+[sub_resource type="Curve3D" id="Curve3D_qslri"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5.182706, 1.9073486e-06, 2.9410548, 0, 0, 0, 0, 0, 0, -5.627266, 0, -3.059856, 0, 0, 0, 0, 0, 0, -2.5805187, 0, -4.10646, 0, 0, 0, 0, 0, 0, 1.6767654, 0, -4.3790765, 0, 0, 0, 0, 0, 0, 4.28978, 1.9073486e-06, -1.0014617, 0, 0, 0, 0, 0, 0, 3.711185, 0, 3.0562186, 0, 0, 0, 0, 0, 0, 0.6901026, 1.9073486e-06, 3.3847864, 0, 0, 0, 0, 0, 0, -2.6713934, -1.9073486e-06, 3.3604617),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8eyp3"]
+points = PackedVector3Array(-10, -0.5, -10, -10, 0.5, -10, 10, -0.5, -10, -10, -0.5, 10, -10, 0.5, 10, 10, 0.5, -10, 10, -0.5, 10, 10, 0.5, 10)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_juddm"]
+points = PackedVector3Array(-10.5, -0.5, -5, -10.5, 0.5, -5, 10.497946, -0.5, -5, -10.5, -0.5, 5, -10.5, 0.5, 5, 10.497946, 0.5, -5, 10.497946, -0.5, 5, 10.497946, 0.5, 5)
+
+[sub_resource type="Curve3D" id="Curve3D_8eyp3"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 7.7088895, 0, -7.2991567, 0, 0, 0, 0, 0, 0, -7.8385205, 0, 7.57889, 0, 0, 0, 0, 0, 0, -8.502769, 0, -6.4906864, 0, 0, 0, 0, 0, 0, 7.371732, 0, 7.641407),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qslri"]
 albedo_texture = ExtResource("2_qslri")
@@ -25,40 +42,50 @@ uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_juddm"]
 material = SubResource("StandardMaterial3D_8eyp3")
-size = Vector3(22, 1, 10)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8eyp3"]
-size = Vector3(20, 1, 20)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qslri"]
-points = PackedVector3Array(-10, -0.5, -5.5, -10, 0.5, -5.5, 10, -0.5, -5.5, -10, -0.5, 5.499999, -10, 0.5, 5.499999, 10, 0.5, -5.5, 10, -0.5, 5.499999, 10, 0.5, 5.499999)
+size = Vector3(21, 1, 10)
 
 [node name="ThreeWay" type="StaticBody3D" unique_id=1215107803]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_qslri")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=110298477]
-navigation_mesh = SubResource("NavigationMesh_qslri")
+[node name="EnemySpawnPoint" type="Node3D" parent="." unique_id=306673443]
 
-[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=813217363]
+[node name="Path3D" type="Path3D" parent="EnemySpawnPoint" unique_id=1512384275]
+curve = SubResource("Curve3D_qslri")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="EnemySpawnPoint/Path3D" unique_id=849492371]
+transform = Transform3D(0.9972671, -2.3417973e-08, 0.073879644, -8.8817837e-16, 1, 3.1697456e-07, -0.073879644, -3.1610836e-07, 0.9972671, -5.182706, 1.9073486e-06, 2.9410548)
+
+[node name="EnemySpawner" parent="." unique_id=1418000451 instance=ExtResource("3_8eyp3")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=69439669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ConvexPolygonShape3D_8eyp3")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=971281331]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0057373047, 4.5, 10)
+shape = SubResource("ConvexPolygonShape3D_juddm")
+
+[node name="RoomWaypoints" type="Node3D" parent="." unique_id=166543957]
+
+[node name="Path3D" type="Path3D" parent="RoomWaypoints" unique_id=751993195]
+curve = SubResource("Curve3D_8eyp3")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="RoomWaypoints/Path3D" unique_id=45324691 groups=["Waypoints"]]
+transform = Transform3D(-0.6913831, 0, 0.72248834, 0, 1, 0, -0.72248834, 0, -0.6913831, 7.7088895, 0, -7.2991567)
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=813217363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.54227495)
 height = 26.35
-vertices = PackedVector3Array(-10, 0, 9, 10.006983, 0, 8.850783, 10.100412, 0, 10.112131, -10, 0, 10)
+vertices = PackedVector3Array(-11, 0, 8.855074, 10.978308, 0, 8.885378, 10.9944105, 0, 10.093086, 10.100412, 0, 10.112131, -11, 0, 10)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=1298846415]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1298846415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_jd7vi")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=1616031382]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 4.5, 9.5)
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1616031382]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.0057373047, 4.5, 10)
 mesh = SubResource("BoxMesh_juddm")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=885078953]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("BoxShape3D_8eyp3")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1384468681]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 4.5, 9.5)
-shape = SubResource("ConvexPolygonShape3D_qslri")

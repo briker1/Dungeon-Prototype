@@ -2,14 +2,26 @@
 
 [ext_resource type="Script" uid="uid://wp4d73ylin3a" path="res://scenes/rooms/test_room.gd" id="1_fn815"]
 [ext_resource type="Texture2D" uid="uid://8vn8nvk4ogou" path="res://assets/models/texture_01.png" id="2_hqiek"]
-[ext_resource type="PackedScene" uid="uid://2xuwix6r1wll" path="res://scenes/items/leather_armor.tscn" id="3_t40m5"]
-[ext_resource type="Script" uid="uid://djb81k6x0k6g6" path="res://scenes/items/Helmet.gd" id="4_xjpui"]
+[ext_resource type="PackedScene" uid="uid://bmvp7l0tfd4kq" path="res://scenes/enemies/enemy_spawner.tscn" id="7_c0auq"]
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_hqiek"]
-vertices = PackedVector3Array(-10, 0.52, -10, -10, 0.52, 10, 10, 0.52, 10, 10, 0.52, -10)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
-cell_height = 0.01
-agent_radius = 0.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_t40m5"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="Curve3D" id="Curve3D_onax5"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5.182706, 1.9073486e-06, 2.9410548, 0, 0, 0, 0, 0, 0, -5.627266, 0, -3.059856, 0, 0, 0, 0, 0, 0, -2.5805187, 0, -4.10646, 0, 0, 0, 0, 0, 0, 1.6767654, 0, -4.3790765, 0, 0, 0, 0, 0, 0, 4.28978, 1.9073486e-06, -1.0014617, 0, 0, 0, 0, 0, 0, 3.711185, 0, 3.0562186, 0, 0, 0, 0, 0, 0, 0.6901026, 1.9073486e-06, 3.3847864, 0, 0, 0, 0, 0, 0, -2.6713934, -1.9073486e-06, 3.3604617),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[sub_resource type="Curve3D" id="Curve3D_t40m5"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 7.7088895, 0, -7.2991567, 0, 0, 0, 0, 0, 0, -7.8385205, 0, 7.57889, 0, 0, 0, 0, 0, 0, -8.502769, 0, -6.4906864, 0, 0, 0, 0, 0, 0, 7.371732, 0, 7.641407),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h2gao"]
 albedo_texture = ExtResource("2_hqiek")
@@ -20,37 +32,33 @@ uv1_triplanar = true
 material = SubResource("StandardMaterial3D_h2gao")
 size = Vector3(20, 1, 20)
 
-[sub_resource type="Resource" id="Resource_7iflq"]
-script = ExtResource("4_xjpui")
-defenseBonus = 70
-item_name = "Leather armor GOLD"
-quantity = 1
-rarity = 4
-item_max_stack = 1
-metadata/_custom_type_script = "uid://djb81k6x0k6g6"
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_t40m5"]
-size = Vector3(20, 1, 20)
-
 [node name="FourWayRoom" type="StaticBody3D" unique_id=1560425978]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_fn815")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=616448879]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-navigation_mesh = SubResource("NavigationMesh_hqiek")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=1644869805]
-mesh = SubResource("BoxMesh_t40m5")
-
-[node name="Leather_armor" parent="NavigationRegion3D" unique_id=939642297 instance=ExtResource("3_t40m5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="Leather_armor2" parent="NavigationRegion3D" unique_id=857600519 instance=ExtResource("3_t40m5")]
-transform = Transform3D(0.9998449, 0.016949078, 0.0047838795, -0.016981876, 0.999832, 0.006900703, -0.0046661203, -0.0069808685, 0.9999647, 5, 1, 0)
-resource_refrence = SubResource("Resource_7iflq")
-
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1273733871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_t40m5")
+
+[node name="EnemySpawnPoint" type="Node3D" parent="." unique_id=1129487286]
+
+[node name="Path3D" type="Path3D" parent="EnemySpawnPoint" unique_id=1696657339]
+curve = SubResource("Curve3D_onax5")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="EnemySpawnPoint/Path3D" unique_id=2137731358]
+transform = Transform3D(0.9972671, -2.3417973e-08, 0.073879644, -8.8817837e-16, 1, 3.1697456e-07, -0.073879644, -3.1610836e-07, 0.9972671, -5.182706, 1.9073486e-06, 2.9410548)
+
+[node name="EnemySpawner" parent="." unique_id=1418000451 instance=ExtResource("7_c0auq")]
+
+[node name="RoomWaypoints" type="Node3D" parent="." unique_id=2126811948]
+
+[node name="Path3D" type="Path3D" parent="RoomWaypoints" unique_id=1623015116]
+curve = SubResource("Curve3D_t40m5")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="RoomWaypoints/Path3D" unique_id=2060310370 groups=["Waypoints"]]
+transform = Transform3D(-0.6913831, 0, 0.72248834, 0, 1, 0, -0.72248834, 0, -0.6913831, 7.7088895, 0, -7.2991567)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1644869805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_t40m5")

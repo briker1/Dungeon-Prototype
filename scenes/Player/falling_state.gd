@@ -7,7 +7,10 @@ func enter() -> void:
 	
 func physics_update(delta: float) -> void:
 	var player : CharacterBody3D = owner
-	player.velocity.y = - player.gravity
+	
+	
+	if Input.is_action_just_pressed("attack"):
+		state_machine.transation_to($"../AttackState")
 
 	if player.is_on_floor():
 		state_machine.transation_to($"../IdleState")

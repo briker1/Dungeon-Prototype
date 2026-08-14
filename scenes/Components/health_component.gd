@@ -3,12 +3,13 @@ class_name HealthComponent
 
 @export var health : int
 @export var max_health : int
+var initialized : bool = false
 
 signal died
 signal hurt
+signal initial
 
-func _ready() -> void:
-	health = max_health
+
 
 func _damage(total : int) -> void:
 	if health < 0:
@@ -27,3 +28,11 @@ func _heal(total : int) -> void:
 
 func _on_stats_component_stats_update() -> void:
 	max_health = %StatsComponent.total_health
+	initial.emit()
+
+
+func _on_initial() -> void:
+	if not initialized:
+		health = max_health
+		initialized = true
+	

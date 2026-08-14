@@ -1,0 +1,78 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://d0v2batwlpu4e"
+path="res://.godot/imported/Pouch.gltf-523f2999643319c33c56b1c33142f12b.scn"
+
+[deps]
+
+source_file="res://assets/models/Pouch.gltf"
+dest_files=["res://.godot/imported/Pouch.gltf-523f2999643319c33c56b1c33142f12b.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"material_0": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/pouch material/material_0.tres",
+"use_external/path": "uid://baecw62xxk03y"
+},
+"material_1": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/pouch material/material_1.tres",
+"use_external/path": "uid://cistgtna5f134"
+},
+"material_2": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/pouch material/material_2.tres",
+"use_external/path": "uid://dsuuvgqu88k54"
+},
+"material_3": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/pouch material/material_3.tres",
+"use_external/path": "uid://s8jjdvakmgld"
+},
+"material_4": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/pouch material/material_4.tres",
+"use_external/path": "uid://dvdnnf6tg4ist"
+},
+"material_5": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/models/pouch material/material_5.tres",
+"use_external/path": "uid://dsoh1k5akdgqb"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=0
+gltf/texture_map_mode=1

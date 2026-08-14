@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bry5501v8sboq" path="res://scenes/Components/health_component.tscn" id="8_qch6t"]
 [ext_resource type="PackedScene" uid="uid://4qdc8ta5khtk" path="res://scenes/Components/hurt_boxcomponent.tscn" id="9_y5th1"]
 [ext_resource type="PackedScene" uid="uid://bmcgdk8e018h2" path="res://scenes/Components/hit_boxcomponent.tscn" id="10_y5th1"]
+[ext_resource type="PackedScene" uid="uid://bxgxacoqvepqj" path="res://scenes/Components/stats_component.tscn" id="11_tihwb"]
+[ext_resource type="PackedScene" uid="uid://3rpdsy4ry3ph" path="res://scenes/Components/equipement_component.tscn" id="12_p7w77"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_jd7vi"]
 
@@ -117,6 +119,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_h2gao")
 shape = SubResource("CapsuleShape3D_jd7vi")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=830214928]
+simplify_path = true
+avoidance_enabled = true
 
 [node name="StateMachine" type="Node" parent="." unique_id=1009384782 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_jt03m")
@@ -156,17 +160,30 @@ collision_mask = 5
 
 [node name="HurtBoxcomponent" parent="." unique_id=247527244 node_paths=PackedStringArray("Health") instance=ExtResource("9_y5th1")]
 collision_layer = 32
-collision_mask = 64
+collision_mask = 68
 Health = NodePath("../HealthComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBoxcomponent" unique_id=937623017]
 shape = SubResource("CapsuleShape3D_dfqe2")
 
-[node name="HitBoxcomponent" parent="." unique_id=880138704 instance=ExtResource("10_y5th1")]
+[node name="HitBoxcomponent" parent="." unique_id=880138704 node_paths=PackedStringArray("stats") instance=ExtResource("10_y5th1")]
 collision_layer = 128
 collision_mask = 16
+stats = NodePath("../StatsComponent")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitBoxcomponent" unique_id=1987666452]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -1)
 shape = SubResource("CapsuleShape3D_fewl3")
 disabled = true
+
+[node name="StatsComponent" parent="." unique_id=1333282585 node_paths=PackedStringArray("Equipement") instance=ExtResource("11_tihwb")]
+unique_name_in_owner = true
+Equipement = NodePath("../EquipementComponent")
+
+[node name="EquipementComponent" parent="." unique_id=1143353981 instance=ExtResource("12_p7w77")]
+
+[connection signal="initial" from="HealthComponent" to="HealthComponent" method="_on_initial"]
+[connection signal="Stats_update" from="StatsComponent" to="HealthComponent" method="_on_stats_component_stats_update"]
+[connection signal="Stats_update" from="StatsComponent" to="HitBoxcomponent" method="_on_stats_component_stats_update"]
+[connection signal="status_changed" from="EquipementComponent" to="EquipementComponent" method="_on_status_changed"]
+[connection signal="status_update" from="EquipementComponent" to="StatsComponent" method="_on_equipement_component_status_update"]

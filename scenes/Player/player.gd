@@ -12,7 +12,9 @@ var pitch : float = 0
 @export var height : float = 2.0 
 @export var distance : float = 5.0
 @export var follow_speed : float = 5.0
+var is_input_allowed : bool
 
+@onready var state_machine : = $StateMacine
 @onready var Ui_manager := $"Ui manager"
 @onready var camYaw : Node3D = $"Camera/Camera y"
 @onready var camPitch : Node3D = $"Camera/Camera y/Camera x"
@@ -31,33 +33,23 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	#gravity never stops in all states so its calculated inside the player node
+	
 	_handle_gravity(delta)
+	velocity.y = -gravity
 	move_and_slide()
 	
 	#mouse mode controlled by the ui manager
 	if Ui_manager.is_ui_active():
+		state_machine.transation_to($StateMacine/IdleState)
+		is_input_allowed = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else:
+		is_input_allowed = true
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
 	#inventory controlls 
 	if Input.is_action_just_pressed("inventory"):
 		Ui_manager.toggle_ui("Inventory")
-		print('+++++++++++++++++++++++++++++++++++++')
-		print(%StatsComponent.total_attack)
-		print(%StatsComponent.total_defense)
-		print(%StatsComponent.total_health)
-		print(%StatsComponent.total_mana)
-		print(%StatsComponent.total_speed)
-		print(%StatsComponent.total_stamina)
-		
-		print('+++++++++++++++++++++++++++++++++++++')
-		print("inventory")
-		for x in $InventoryComponent.inventory:
-			print(x.slot," ",x.quantity)
-			
-		print('+++++++++++++++++++++++++++++++++++++')
-	
 
 func _handle_gravity(delta : float) -> void:
 	gravity += 25 * delta
@@ -66,5 +58,3 @@ func _handle_gravity(delta : float) -> void:
 		gravity = 0
 		
 		
-	if Input.is_action_just_pressed("ui_up"):
-		position.y = 50

@@ -2,7 +2,7 @@ extends AIstate
 
 @export var chase_speed : float = 4.5
 @export var chase_max_distance : float = 15.0
-@export var attack_range : float = 2.0
+@export var attack_range : float = 4.0
 
 
 func enter() -> void:
@@ -16,11 +16,10 @@ func physics_update(delta: float) -> void:
 	nav_agent.target_position = player.global_position
 	var next_pos := nav_agent.get_next_path_position()
 	var dir := (next_pos - enemy.global_position).normalized()
-	dir.y = 0
+	dir.y = 0.0
 	
 	_face_direction(dir)
 	enemy.velocity = dir * chase_speed 
-	enemy.move_and_slide()
 		
 	check_transitions()
 

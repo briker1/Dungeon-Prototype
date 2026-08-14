@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmvp7l0tfd4kq"]
+
+[ext_resource type="Script" uid="uid://cdqsxu1ccb0a8" path="res://enemy_spawner.gd" id="1_lmrsb"]
+[ext_resource type="PackedScene" uid="uid://c4hmesfxwsa3i" path="res://scenes/enemies/enemy.tscn" id="2_pyd4i"]
+
+[node name="EnemySpawner" type="Node" unique_id=1418000451 groups=["enemySpawner"]]
+script = ExtResource("1_lmrsb")
+enemy_scene = ExtResource("2_pyd4i")

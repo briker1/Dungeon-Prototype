@@ -2,10 +2,15 @@ extends Area3D
 class_name  WorldItem
 
 @export var resource_refrence : item
+@onready var collision := $CollisionShape3D
 
-func _ready() -> void:
-	var material := $MeshInstance3D.get_surface_override_material(0) as StandardMaterial3D
-	material.next_pass.set_shader_parameter("outline_color",get_rarity_color())
+func _ready() -> void:	
+	var targets = get_tree().get_nodes_in_group("Shader")
+	var color = get_rarity_color()
+	for mesh in targets:
+		var materials = mesh.get_surface_override_material(0) as ShaderMaterial
+		materials.set_shader_parameter("outline_color",color)
+
 
 func picked() -> void:
 		free()

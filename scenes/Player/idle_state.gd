@@ -1,8 +1,8 @@
 extends State
 @export var speed : float = 7
 func enter() -> void:
-	if not owner.get_node("AnimationPlayer").is_playing():
-		owner.get_node("AnimationPlayer").play("idle")
+
+	owner.get_node("AnimationPlayer").play("idle")
 
 func physics_update(delta: float) -> void:
 	var player : CharacterBody3D = owner

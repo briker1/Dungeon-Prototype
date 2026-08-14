@@ -44,5 +44,4 @@ func _on_status_changed() -> void:
 		AttackBonus = weapon_slot.Attack
 	if armor_slot:
 		DefenseBonus = armor_slot.defenseBonus
-		print("Bonus after ",DefenseBonus)
 	status_update.emit()

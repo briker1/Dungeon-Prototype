@@ -11,7 +11,7 @@ extends Node3D
 signal Map_generated
 
 @export var rooms_folder : String = "res://scenes/rooms/"
-var room_scenes : Array 
+var room_scenes : Array
 var branch_candidates : Array
 var rng = RandomNumberGenerator.new()
 var attempts = 0
@@ -36,17 +36,14 @@ var DirectionVectors = [
 var startRoomPos : Vector2i
 
 func _ready() -> void:
-	print("objects :", Performance.get_monitor(Performance.OBJECT_COUNT))
+	dungeon.clear()
+	branch_candidates.clear()
+	startRoomPos = Vector2i.ZERO
 	#resource loading 
 	room_scenes = _room_loader(rooms_folder,"tscn")
-	print("seed : ",rng.seed)
-	for scene in room_scenes:
-		print(scene.resource_path) 
 	_dungeon_builder()
 	_print_dungeon()
-	print(dungeon)
 	_map_translation()
-	print("objects :", Performance.get_monitor(Performance.OBJECT_COUNT))
 	Map_generated.emit()
 
 func _dungeon_builder() -> void:
@@ -146,16 +143,13 @@ func _map_translation() -> void:
 						for i in 4:
 							if room.current_direction == needed_room:
 								room.position = Vector3(current_position.x,0,current_position.y)
-								_add_waypoint(room.position)
 								room_placed = true
 								if dungeon[x][y] == "S":
 									var spawnPoint = spawn_point_scene.instantiate()
 									spawnPoint.position = room.position
 									spawnPoint.position.y += 1
+									room.can_have_enemies = false
 									rooms_start_pos.add_child(spawnPoint)
-								else:
-									#_add_enemy(room.position)
-									pass
 								rooms_start_pos.add_child(room)
 								break
 							room.current_direction = Vector4i(
@@ -178,10 +172,16 @@ func _neighbors_detection(Current_room : Vector2i) -> Vector4i:
 	var neighbor_pos : Vector4i = Vector4i(1,0,0,0)
 	for i in 4:
 		next_room = Current_room + check_direction
-		if not (next_room.x >= _dimensions.x or next_room.x < 0 or next_room.y >= _dimensions.y or next_room.y < 0) and str(dungeon[next_room.x][next_room.y]) != str(roomtypes.EMPTY):
-			room_neigbors += neighbor_pos
+		if room_neigbors.x + room_neigbors.y + room_neigbors.z + room_neigbors.w < 2 or randf() < 0.60:
+			if not (next_room.x >= _dimensions.x or next_room.x < 0 or next_room.y >= _dimensions.y or next_room.y < 0) and str(dungeon[next_room.x][next_room.y]) != str(roomtypes.EMPTY) and (dungeon[next_room.x][next_room.y] in [dungeon[Current_room.x][Current_room.y],"C","S"] or dungeon[Current_room.x][Current_room.y] == "C"):
+				room_neigbors += neighbor_pos
 		neighbor_pos = Vector4i(neighbor_pos.w,neighbor_pos.x,neighbor_pos.y,neighbor_pos.z)
 		check_direction = Vector2i(check_direction.y,-check_direction.x)
+		if room_neigbors.x +room_neigbors.y + room_neigbors.z + room_neigbors.w == 1 and dungeon[Current_room.x][Current_room.y] in ["E","S"]:
+			return room_neigbors
+	
+	if room_neigbors == Vector4i.ZERO:
+		room_neigbors = _neighbors_detection(Current_room)
 	return room_neigbors
 
 
@@ -202,7 +202,3 @@ func _add_enemy(pos : Vector3) -> void:
 	var enemy = enemy_scene.instantiate()
 	enemy.position = enemy_pos
 	$"..".add_child.call_deferred(enemy)
-func _add_waypoint(pos : Vector3) -> void:
-	var waypoint = Marker3D.new()
-	waypoint.position = pos
-	$"../Waypoints".add_child(waypoint)

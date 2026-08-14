@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c6rk7xebutyud"]
+
+[ext_resource type="Script" uid="uid://yesjs7ixkfo3" path="res://scenes/main.gd" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://c4tjul6mkmled" path="res://scenes/room_manager.gd" id="1_o5qli"]
+
+[node name="main" type="Node" unique_id=1586177422]
+script = ExtResource("1_0wfyh")
+enemy_to_rooms_perc = 30
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=865316769]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="roomManager" type="Node3D" parent="." unique_id=660258771]
+script = ExtResource("1_o5qli")
+_dimensions = Vector2i(100, 100)
+_branches = 5
+branche_size = Vector2i(7, 9)
+
+[node name="Start position" type="Marker3D" parent="roomManager" unique_id=1293048607]
+
+[node name="rooms" type="NavigationRegion3D" parent="roomManager" unique_id=1980120689]
+
+[node name="Waypoints" type="Node3D" parent="." unique_id=125647700]
+
+[node name="Control" type="Control" parent="." unique_id=1587928648]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1508376192]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="Label2" type="Label" parent="Control" unique_id=1146142953]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+
+[connection signal="map_is_valid" from="." to="." method="_on_map_is_valid"]
+[connection signal="Map_generated" from="roomManager" to="." method="_on_room_manager_map_generated"]

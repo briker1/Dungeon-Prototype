@@ -2,13 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ci323y084rd44" path="res://scenes/rooms/corner.gd" id="1_b6phs"]
 [ext_resource type="Texture2D" uid="uid://8vn8nvk4ogou" path="res://assets/models/texture_01.png" id="2_b6phs"]
-[ext_resource type="PackedScene" uid="uid://bv7tu2jg6lv8" path="res://scenes/Components/test.tscn" id="3_pil7c"]
-
-[sub_resource type="NavigationMesh" id="NavigationMesh_b6phs"]
-vertices = PackedVector3Array(-10, 0.52, -10, -10, 0.52, 9, 9, 0.52, 9, 9, 0.52, -10)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
-cell_height = 0.01
-agent_radius = 0.0
+[ext_resource type="PackedScene" uid="uid://bmvp7l0tfd4kq" path="res://scenes/enemies/enemy_spawner.tscn" id="4_hi60j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qslri"]
 albedo_texture = ExtResource("2_b6phs")
@@ -26,16 +20,32 @@ uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_pil7c"]
 material = SubResource("StandardMaterial3D_h2gao")
-size = Vector3(10, 1, 20.952148)
+size = Vector3(10, 1, 20)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dfqe2"]
 size = Vector3(20, 1, 20)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b6phs"]
-points = PackedVector3Array(5, 0.5, 10, 5, -0.5, 10, 5, 0.5, -10, -5, 0.5, 10, -5, -0.5, 10, 5, -0.5, -10, -5, 0.5, -10, -5, -0.5, -10)
-
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pil7c"]
 points = PackedVector3Array(5, 0.5, 10, 5, -0.5, 10, 5, 0.5, -10, -5, 0.5, 10, -5, -0.5, 10, 5, -0.5, -10, -5, 0.5, -10, -5, -0.5, -10)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hi60j"]
+points = PackedVector3Array(5, 0.5, 10, 5, -0.5, 10, 5, 0.5, -10, -5, 0.5, 10, -5, -0.5, 10, 5, -0.5, -10, -5, 0.5, -10, -5, -0.5, -10)
+
+[sub_resource type="Curve3D" id="Curve3D_ddnui"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -5.182706, 1.9073486e-06, 2.9410548, 0, 0, 0, 0, 0, 0, -5.627266, 0, -3.059856, 0, 0, 0, 0, 0, 0, -2.5805187, 0, -4.10646, 0, 0, 0, 0, 0, 0, 1.6767654, 0, -4.3790765, 0, 0, 0, 0, 0, 0, 4.28978, 1.9073486e-06, -1.0014617, 0, 0, 0, 0, 0, 0, 3.711185, 0, 3.0562186, 0, 0, 0, 0, 0, 0, 0.6901026, 1.9073486e-06, 3.3847864, 0, 0, 0, 0, 0, 0, -2.6713934, -1.9073486e-06, 3.3604617),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
+
+[sub_resource type="Curve3D" id="Curve3D_pil7c"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 7.7088895, 0, -7.2991567, 0, 0, 0, 0, 0, 0, -7.8385205, 0, 7.57889, 0, 0, 0, 0, 0, 0, -8.502769, 0, -6.4906864, 0, 0, 0, 0, 0, 0, 7.371732, 0, 7.641407),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
 
 [node name="corner" type="StaticBody3D" unique_id=1550862403]
 collision_layer = 4
@@ -44,42 +54,51 @@ script = ExtResource("1_b6phs")
 
 [node name="corridor-wide-corner2" type="Node3D" parent="." unique_id=412410267]
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=238500831]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="corridor-wide-corner2" unique_id=33552911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-navigation_mesh = SubResource("NavigationMesh_b6phs")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=33552911]
 mesh = SubResource("BoxMesh_jd7vi")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=517855411]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 9.5, 5, -0.5)
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="corridor-wide-corner2" unique_id=517855411]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 10, 4.5, -0.5)
 mesh = SubResource("BoxMesh_pil7c")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=1386178294]
-transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.49378908, 5, 9.5)
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="corridor-wide-corner2" unique_id=1386178294]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.494, 4.5, 10)
 mesh = SubResource("BoxMesh_pil7c")
 
-[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="NavigationRegion3D" unique_id=912699315]
-visible = false
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="corridor-wide-corner2" unique_id=912699315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 height = 23.04
-vertices = PackedVector3Array(10.320303, 0, -10.0503235, 8.89556, 0, -10.135889, 9.064584, 0, 2.0370154, 9.038697, 0, 8.993181, -10.182, 0, 9.018981, -10.104601, 0, 10.231563, 3.7760773, 0, 10.490499, 10.326595, 0, 10.3267355)
+vertices = PackedVector3Array(10.604673, 0, -10.99094, 9.042221, 0, -11.402283, 9.320225, 0, 1.9456384, 9.023791, 0, 9.244289, -11.027874, 0, 9.330246, -11.027874, 0, 10.758656, 3.8491464, 0, 10.812559, 10.533026, 0, 10.516096)
 affect_navigation_mesh = true
 carve_navigation_mesh = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1951431936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-visible = false
 shape = SubResource("BoxShape3D_dfqe2")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=125139244]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 9.5, 5, 0)
-visible = false
-shape = SubResource("ConvexPolygonShape3D_b6phs")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1909592455]
-transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, 0, 5, 9.5)
-visible = false
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=659189382]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 10, 4.5, -0.5)
 shape = SubResource("ConvexPolygonShape3D_pil7c")
 
-[node name="Test" parent="." unique_id=1701406293 instance=ExtResource("3_pil7c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1537236330]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.494, 4.5, 10)
+shape = SubResource("ConvexPolygonShape3D_hi60j")
+
+[node name="EnemySpawner" parent="." unique_id=1418000451 instance=ExtResource("4_hi60j")]
+
+[node name="EnemySpawnPoint" type="Node3D" parent="." unique_id=1670040456]
+
+[node name="Path3D" type="Path3D" parent="EnemySpawnPoint" unique_id=795909305]
+curve = SubResource("Curve3D_ddnui")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="EnemySpawnPoint/Path3D" unique_id=1364568490]
+transform = Transform3D(0.9972671, -2.3417973e-08, 0.073879644, -8.8817837e-16, 1, 3.1697456e-07, -0.073879644, -3.1610836e-07, 0.9972671, -5.182706, 1.9073486e-06, 2.9410548)
+
+[node name="RoomWaypoints" type="Node3D" parent="." unique_id=1963274574]
+
+[node name="Path3D" type="Path3D" parent="RoomWaypoints" unique_id=875610024]
+curve = SubResource("Curve3D_pil7c")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="RoomWaypoints/Path3D" unique_id=737925610 groups=["Waypoints"]]
+transform = Transform3D(-0.6913831, 0, 0.72248834, 0, 1, 0, -0.72248834, 0, -0.6913831, 7.7088895, 0, -7.2991567)

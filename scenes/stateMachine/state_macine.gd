@@ -2,6 +2,7 @@ class_name StateMachine
 extends Node
 
 @export var initial_state: State
+@export var state_owner : CharacterBody3D
 
 var current_state: State
 
@@ -23,7 +24,7 @@ func _process(delta: float) -> void:
 		current_state.update(delta)
 		
 func transation_to(target_state: State) -> void:
-	if current_state == target_state:
+	if current_state == target_state or not state_owner.is_input_allowed:
 		return
 		
 	current_state.exit()

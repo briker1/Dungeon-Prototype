@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://coqjy284iubv"]
+
+[ext_resource type="Script" uid="uid://bqtoiyeidm8j8" path="res://chest.gd" id="1_korse"]
+[ext_resource type="PackedScene" uid="uid://c54fmvhpf2pnu" path="res://scenes/items/item_randomizer.tscn" id="2_2obnk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jd7vi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jd7vi"]
+size = Vector3(1.5, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2obnk"]
+size = Vector3(1.5, 0.3, 1)
+
+[node name="Chest" type="Area3D" unique_id=1833604786 node_paths=PackedStringArray("ItemGenerator")]
+collision_layer = 8
+script = ExtResource("1_korse")
+ItemGenerator = NodePath("itemRandomizer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=744197109]
+shape = SubResource("SphereShape3D_jd7vi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=858215794]
+mesh = SubResource("BoxMesh_jd7vi")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=395381399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_2obnk")
+
+[node name="itemRandomizer" parent="." unique_id=1248272150 instance=ExtResource("2_2obnk")]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
