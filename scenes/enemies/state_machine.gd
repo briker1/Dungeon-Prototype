@@ -2,6 +2,7 @@ class_name AIStateMachine
 extends Node
 
 @export var initial_state: AIstate
+@export var animationPlayer : AnimationPlayer
 
 var current_state: AIstate
 
@@ -24,7 +25,8 @@ func _physics_process(delta: float) -> void:
 func transation_to(target_state: AIstate) -> void:
 	if current_state == target_state:
 		return
-		
+	animationPlayer.play("RESET") 
+	animationPlayer.advance(0)
 	current_state.exit()
 	current_state = target_state
 	current_state.enter()

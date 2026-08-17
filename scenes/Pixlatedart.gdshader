@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode unshaded, fog_disabled;
 
 uniform sampler2D screen_texture : hint_screen_texture;
-uniform float pixel_size : hint_range(0.0, 20.0, 1.0) = 8.0;
+uniform float pixel_size : hint_range(0.0, 20.0, 1.0) = 16.0;
 
 
 

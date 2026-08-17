@@ -1,11 +1,16 @@
 extends Node
 #enemy count for each path3d
-@export var enemy_count : int = randi_range(2,5)
+@export var max_enemy_count : int = 1
+@export var min_enemy_count : int = 1
+var enemy_count 
 
 @export var enemy_scene : PackedScene
 
 
 func Spawn_enemies() -> void:
+	enemy_count = randi_range(min_enemy_count,max_enemy_count)
+	if enemy_count <= 0:
+		enemy_count = 1
 	if owner.can_have_enemies:
 		var enemy_positions = get_enemy_spawnPoints()
 		var enemy = null

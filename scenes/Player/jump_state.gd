@@ -5,7 +5,7 @@ extends State
 
 func enter() -> void:
 	var player : CharacterBody3D = owner
-	owner.get_node("AnimationPlayer").play("jump")
+	state_machine.animationPlayer.play("Jump_Start",0.1)
 	player.gravity = -jump_velocity
 	player.velocity.y = player.gravity
 	state_machine.transation_to($"../FallingState")

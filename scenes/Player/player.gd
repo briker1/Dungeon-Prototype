@@ -1,8 +1,4 @@
 extends CharacterBody3D
-#
-#
-#const SPEED = 10.0
-#const JUMP_VELOCITY = 4.5
 
 
 var pitch : float = 0
@@ -13,7 +9,8 @@ var pitch : float = 0
 @export var distance : float = 5.0
 @export var follow_speed : float = 5.0
 var is_input_allowed : bool
-
+@export var cam_yaw_offset : float = 1.0
+@export var model : Node3D
 @onready var state_machine : = $StateMacine
 @onready var Ui_manager := $"Ui manager"
 @onready var camYaw : Node3D = $"Camera/Camera y"
@@ -26,17 +23,20 @@ func _input(event: InputEvent) -> void:
 		camPitch.rotation.x = pitch
 		camYaw.rotation.y += -(event.relative.x * mouse_sens)
 
-#func _process(delta: float) -> void:
-	#var target_position = global_transform.origin - global_transform.basis.z * distance + Vector3.UP * height
-	#$Camera.global_transform.origin = $Camera.global_transform.origin.lerp(target_position,follow_speed * delta) 
-	#$Camera.look_at(global_transform.origin,Vector3.UP)
-
 func _physics_process(delta: float) -> void:
 	#gravity never stops in all states so its calculated inside the player node
 	
 	_handle_gravity(delta)
 	velocity.y = -gravity
 	move_and_slide()
+	
+	#camera follow 
+	camYaw.global_position.x = lerp(camYaw.global_position.x ,global_position.x,delta * 4)
+	camYaw.global_position.y = lerp(camYaw.global_position.y, global_position.y + cam_yaw_offset ,delta * 4)
+	camYaw.global_position.z = lerp(camYaw.global_position.z, global_position.z,delta * 4)
+	
+	#reversing on hit effect
+	model.scale = lerp(model.scale,Vector3(1,1,1),delta * 10)
 	
 	#mouse mode controlled by the ui manager
 	if Ui_manager.is_ui_active():
@@ -58,3 +58,7 @@ func _handle_gravity(delta : float) -> void:
 		gravity = 0
 		
 		
+
+
+func _on_health_component_hurt() -> void:
+	model.scale = Vector3(0.5,1.5,0.5)

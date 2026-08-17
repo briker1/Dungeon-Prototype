@@ -16,7 +16,6 @@ func _ready() -> void:
 
 func _on_item_list_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
 	if mouse_button_index == 1 and inventory_component:
-		print("index:", index)
 		var action = index % 3
 		if action == inventory_actions.REMOVE:
 			var target = index / 3

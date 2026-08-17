@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://yesjs7ixkfo3" path="res://scenes/main.gd" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://c4tjul6mkmled" path="res://scenes/room_manager.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://do4f7kubjjr5y" path="res://icon.svg" id="3_sugp2"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_0wfyh"]
-border_size = 2.0
+cell_size = 1.5
 
 [node name="main" type="Node" unique_id=1586177422]
 script = ExtResource("1_0wfyh")
@@ -25,6 +26,48 @@ rooms_max_count = 10
 navigation_mesh = SubResource("NavigationMesh_0wfyh")
 
 [node name="Waypoints" type="Node3D" parent="." unique_id=125647700]
+
+[node name="Loading" type="Control" parent="." unique_id=923264683]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Loading" unique_id=1118430521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.34407577, 0.34407574, 0.34407574, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Loading" unique_id=539363993]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TextureRect" type="TextureRect" parent="Loading/MarginContainer" unique_id=1507944550]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_sugp2")
+
+[node name="Control" type="Label" parent="Loading/MarginContainer" unique_id=784043373]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 64
+text = "Loading"
 
 [node name="Control" type="Control" parent="." unique_id=1587928648]
 layout_mode = 3

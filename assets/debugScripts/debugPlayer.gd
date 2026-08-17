@@ -27,10 +27,6 @@ func _input(event: InputEvent) -> void:
 		camPitch.rotation.x = pitch
 		camYaw.rotation.y += -(event.relative.x * mouse_sens)
 
-#func _process(delta: float) -> void:
-	#var target_position = global_transform.origin - global_transform.basis.z * distance + Vector3.UP * height
-	#$Camera.global_transform.origin = $Camera.global_transform.origin.lerp(target_position,follow_speed * delta) 
-	#$Camera.look_at(global_transform.origin,Vector3.UP)
 
 func _physics_process(delta: float) -> void:
 	#gravity never stops in all states so its calculated inside the player node

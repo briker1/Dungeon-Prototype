@@ -3,6 +3,7 @@ extends Node
 
 @export var initial_state: State
 @export var state_owner : CharacterBody3D
+@export var animationPlayer : AnimationPlayer
 
 var current_state: State
 

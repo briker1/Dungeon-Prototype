@@ -1,7 +1,7 @@
 extends AIstate
 
 var is_attacking : bool = false
-@export var attack_duration : float = 1.5
+@export var attack_duration : float = 0.5
 var cooldown_timer : float = 0.0
 
 func enter() -> void:
@@ -11,9 +11,9 @@ func enter() -> void:
 	enemy.velocity = Vector3.ZERO
 	
 	if player:
-		enemy.look_at(player.global_position)
+		enemy.look_at(Vector3(player.global_position.x,enemy.global_position.y,player.global_position.z))
 		
-		enemy.get_node("AnimationPlayer").play("enemy/attack")
+		state_machine.animationPlayer.play("Melee_1H_Attack_Slice_Horizontal")
 func physics_update(delta: float) -> void:
 	if not is_attacking:
 		cooldown_timer -= delta

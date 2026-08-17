@@ -1,11 +1,14 @@
 extends Node
 @onready var player = %debugPlayer
-
-
+@onready var healthBar = %HealthUi
+@onready var healthcom = $debugPlayer/HealthComponent
+var healthbarprog : float = 0.0
+var healthbarShader : ShaderMaterial
 var equipement 
 var stats
 
 func _ready() -> void:
+	healthbarShader = healthBar.material
 	stats = player.get_node("StatsComponent")
 	equipement = player.get_node("EquipementComponent")
 	var nav_agent := $Node3D/NavigationRegion3D
@@ -20,7 +23,12 @@ func _ready() -> void:
 		print(nav_agent.is_target_reachable())
 		
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if healthbarShader and healthcom:
+		healthbarprog = lerpf(healthbarprog,float(healthcom.health)/float(healthcom.max_health),delta * 10)
+		
+		print(healthbarprog)
+		healthbarShader.set_shader_parameter("fV",healthbarprog)
 	%Label.text = """%d FPS (%.2f mspf)
 
 Currently rendering:

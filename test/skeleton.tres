@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://h2jq0kmtx1no"]
+
+[ext_resource type="Texture2D" uid="uid://cne6wkpqacp7d" path="res://test/Skeleton_Warrior_skeleton_texture.png" id="1_sfm1a"]
+
+[resource]
+resource_name = "skeleton"
+albedo_texture = ExtResource("1_sfm1a")
+roughness = 0.5
+metadata/_gltf_primary_texture_coord = 0

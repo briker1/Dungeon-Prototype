@@ -32,6 +32,9 @@ uv1_triplanar = true
 material = SubResource("StandardMaterial3D_h2gao")
 size = Vector3(20, 1, 20)
 
+[sub_resource type="BoxOccluder3D" id="BoxOccluder3D_jd7vi"]
+size = Vector3(20, 1, 20)
+
 [node name="FourWayRoom" type="StaticBody3D" unique_id=1560425978]
 collision_layer = 4
 collision_mask = 0
@@ -62,3 +65,7 @@ transform = Transform3D(-0.6913831, 0, 0.72248834, 0, 1, 0, -0.72248834, 0, -0.6
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1644869805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_t40m5")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=1169669005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+occluder = SubResource("BoxOccluder3D_jd7vi")

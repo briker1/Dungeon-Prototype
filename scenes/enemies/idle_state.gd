@@ -9,7 +9,7 @@ var idle_timer : float = 0.0
 func enter() -> void:
 	enemy = owner
 	idle_timer = randf_range(min_idle_time,max_idle_time)
-	enemy.get_node("AnimationPlayer").play("enemy/idle")
+	state_machine.animationPlayer.play("Idle_B")
 	enemy.velocity = Vector3.ZERO
 	
 func physics_update(delta: float) -> void:

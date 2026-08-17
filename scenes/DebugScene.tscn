@@ -7,16 +7,22 @@
 [ext_resource type="PackedScene" uid="uid://b0vinaylagvf2" path="res://scenes/rooms/two_way_i.tscn" id="9_7qbtq"]
 [ext_resource type="Script" uid="uid://b3k83qdbn0f43" path="res://scenes/Components/item.gd" id="9_gwbyn"]
 [ext_resource type="Texture2D" uid="uid://8vn8nvk4ogou" path="res://assets/models/texture_01.png" id="9_kj0nq"]
+[ext_resource type="PackedScene" uid="uid://c4hmesfxwsa3i" path="res://scenes/enemies/enemy.tscn" id="10_gwbyn"]
 [ext_resource type="Shader" uid="uid://vn7dpbfo2gxh" path="res://scenes/Pixlatedart.gdshader" id="10_kj0nq"]
 [ext_resource type="PackedScene" uid="uid://ckugl1g7bejxr" path="res://scenes/exit_door.tscn" id="10_ux3o8"]
+[ext_resource type="Shader" uid="uid://boigkbsdj27x4" path="res://scenes/bottlehealth.gdshader" id="11_gwbyn"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dfqe2"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jd7vi"]
+shader = ExtResource("11_gwbyn")
+shader_parameter/fV = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7qbtq"]
 render_priority = -20
 shader = ExtResource("10_kj0nq")
 shader_parameter/pixel_size = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_jd7vi"]
-material = SubResource("ShaderMaterial_dfqe2")
+material = SubResource("ShaderMaterial_7qbtq")
 flip_faces = true
 size = Vector2(2, 2)
 
@@ -28,9 +34,10 @@ rarity = 4
 metadata/_custom_type_script = "uid://b3k83qdbn0f43"
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_jd7vi"]
-vertices = PackedVector3Array(8.25, 0.5, 20.5, 8.25, 0.5, 1.499999, -29.5, 0.5, 1.499999, -29.5, 0.5, 20.5, 10.25, 0.5, 20.5, 10.5, 0.5, 21, 29, 0.5, 21, 29, 0.5, 1.499999, 31.25, 0.5, 1.499999, 31.25, 0.5, 20.5, 49, 0.5, 20.5, 49, 0.5, 1.499999, 29.5, 0.5, 40.5, 29.5, 0.5, 22.25, 29, 0.5, 22, 10.5, 0.5, 40.5)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(7, 4, 1), PackedInt32Array(4, 0, 1), PackedInt32Array(11, 10, 8), PackedInt32Array(8, 10, 9), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 15), PackedInt32Array(14, 15, 5), PackedInt32Array(5, 6, 14)]
-border_size = 0.25
+vertices = PackedVector3Array(28, 0.5, 18.499998, 48, 0.5, 18.499998, 48, 0.5, 4.499998, 10, 0.5, 20.499998, 12, 0.5, 38.499996, 28, 0.5, 38.499996, -28, 0.5, 2.4999979, -28, 0.5, 20.499998)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(4, 3, 5), PackedInt32Array(5, 3, 0), PackedInt32Array(0, 3, 2), PackedInt32Array(2, 3, 7), PackedInt32Array(2, 7, 6)]
+sample_partition_type = 2
+cell_size = 2.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t40m5"]
 size = Vector3(20, 1, 20)
@@ -57,11 +64,54 @@ size = Vector3(0.6437073, 0.28564453, 0.53393555)
 [node name="Test" type="Node" unique_id=800905887]
 script = ExtResource("1_7qbtq")
 
+[node name="Control" type="Control" parent="." unique_id=1714126853]
+z_index = 4096
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1747094787]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 1200.0
+offset_right = 1240.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="Label2" type="Label" parent="Control" unique_id=1281424041]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 657.0
+offset_right = 40.0
+offset_bottom = 680.0
+grow_vertical = 0
+
+[node name="HealthUi" type="ColorRect" parent="Control" unique_id=1623929343]
+unique_name_in_owner = true
+z_index = -4096
+material = SubResource("ShaderMaterial_jd7vi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -559.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1066858448]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="debugPlayer" parent="." unique_id=228319487 instance=ExtResource("7_dwkqm")]
+[node name="debugPlayer" parent="." unique_id=228319487 groups=["player"] instance=ExtResource("7_dwkqm")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
 
@@ -72,24 +122,6 @@ mesh = SubResource("QuadMesh_jd7vi")
 
 [node name="Chest" parent="." unique_id=1833604786 instance=ExtResource("8_j618q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -24)
-
-[node name="Label" type="Label" parent="." unique_id=1747094787]
-unique_name_in_owner = true
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 23.0
-grow_horizontal = 0
-
-[node name="Label2" type="Label" parent="." unique_id=1281424041]
-unique_name_in_owner = true
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-offset_right = 40.0
-grow_vertical = 0
 
 [node name="WorldItem" parent="." unique_id=113570202 instance=ExtResource("8_kj0nq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, 0)
@@ -156,7 +188,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_t40m5")
 
 [node name="twoWay I" parent="NavigationRegion3D" unique_id=1929016341 instance=ExtResource("9_7qbtq")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 40, 0, 11)
+transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, 40, 0, 11)
 
 [node name="Node3D" type="CharacterBody3D" parent="." unique_id=1404345284]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 149)
@@ -175,3 +207,6 @@ mesh = SubResource("BoxMesh_gwbyn")
 
 [node name="collision" type="CollisionShape3D" parent="Node3D" unique_id=1803153863]
 shape = SubResource("CapsuleShape3D_ux3o8")
+
+[node name="enemy" parent="." unique_id=2132827290 instance=ExtResource("10_gwbyn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 1, 0)

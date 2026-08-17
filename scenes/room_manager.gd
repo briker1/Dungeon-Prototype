@@ -172,7 +172,7 @@ func _neighbors_detection(Current_room : Vector2i) -> Vector4i:
 	var neighbor_pos : Vector4i = Vector4i(1,0,0,0)
 	for i in 4:
 		next_room = Current_room + check_direction
-		if room_neigbors.x + room_neigbors.y + room_neigbors.z + room_neigbors.w < 2 or randf() < 0.60:
+		if room_neigbors.x + room_neigbors.y + room_neigbors.z + room_neigbors.w < 2 or randf() < 0.50:
 			if not (next_room.x >= _dimensions.x or next_room.x < 0 or next_room.y >= _dimensions.y or next_room.y < 0) and str(dungeon[next_room.x][next_room.y]) != str(roomtypes.EMPTY) and (dungeon[next_room.x][next_room.y] in [dungeon[Current_room.x][Current_room.y],"C","S"] or dungeon[Current_room.x][Current_room.y] == "C"):
 				room_neigbors += neighbor_pos
 		neighbor_pos = Vector4i(neighbor_pos.w,neighbor_pos.x,neighbor_pos.y,neighbor_pos.z)
