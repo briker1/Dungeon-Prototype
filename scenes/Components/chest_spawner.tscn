@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://burg5ha3r45k5"]
+
+[ext_resource type="Script" uid="uid://06cvyr2ux1pl" path="res://scenes/rooms/chest_spawner.gd" id="1_owlbo"]
+[ext_resource type="PackedScene" uid="uid://c54fmvhpf2pnu" path="res://scenes/items/item_randomizer.tscn" id="2_7kye0"]
+
+[node name="ChestSpawner" type="Node" unique_id=723211889]
+script = ExtResource("1_owlbo")
+
+[node name="itemRandomizer" parent="." unique_id=1248272150 instance=ExtResource("2_7kye0")]

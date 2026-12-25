@@ -14,8 +14,6 @@ func Spawn_enemies() -> void:
 	if owner.can_have_enemies:
 		var enemy_positions = get_enemy_spawnPoints()
 		var enemy = null
-	
-	
 		for enemy_pos in enemy_positions:
 			enemy = enemy_scene.instantiate()
 			add_child(enemy)

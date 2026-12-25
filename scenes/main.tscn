@@ -4,12 +4,30 @@
 [ext_resource type="Script" uid="uid://c4tjul6mkmled" path="res://scenes/room_manager.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://do4f7kubjjr5y" path="res://icon.svg" id="3_sugp2"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sugp2"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jyhfs"]
+sky_material = SubResource("ProceduralSkyMaterial_sugp2")
+
+[sub_resource type="Environment" id="Environment_tbgi4"]
+background_mode = 2
+sky = SubResource("Sky_jyhfs")
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.36862746, 0.37254903, 0.42745098, 1)
+fog_density = 0.0767
+
 [sub_resource type="NavigationMesh" id="NavigationMesh_0wfyh"]
 cell_size = 1.5
 
 [node name="main" type="Node" unique_id=1586177422]
 script = ExtResource("1_0wfyh")
 enemy_to_rooms_perc = 30
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2090146024]
+environment = SubResource("Environment_tbgi4")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=865316769]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
