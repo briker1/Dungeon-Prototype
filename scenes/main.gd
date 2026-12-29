@@ -12,9 +12,26 @@ var attempts := 0
 @export var chests_max_count : int = 0
 @export var chests_min_count : int = 0
 @export var key_item : item
+@onready var healthBar = %HealthUi
+var healthbarprog : float = 0.0
+var healthbarShader : ShaderMaterial
+
 
 signal map_is_valid
 
+func _win() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = true
+	%WinScreen.show()
+func _restart() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+	%WinScreen.hide()
+func _lost() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().paused = true
+	%"Win Message".text = "You Lost"
+	%WinScreen.show()
 func _on_room_manager_map_generated() -> void:
 	var nav_region = $roomManager/rooms
 	var roomManager = $roomManager
@@ -64,11 +81,14 @@ func add_chests() -> void :
 	var chest_spawners = get_tree().get_nodes_in_group("chestSpawner")
 	var chest_rooms_count = chest_spawners.size() * 1
 	var current_room
-	current_room = chest_spawners.pick_random()
-	if current_room.owner.can_have_enemies and current_room:
-		current_room.max_chest_count = chests_max_count
-		current_room.min_chest_count = chests_min_count
-		current_room.Spawn_chests(key_item)
+	var key_placed : bool = false
+	while not key_placed:
+		current_room = chest_spawners.pick_random()
+		if current_room.owner.can_have_enemies and current_room:
+			current_room.max_chest_count = chests_max_count
+			current_room.min_chest_count = chests_min_count
+			current_room.Spawn_chests(key_item)
+			key_placed = true
 		chest_spawners.erase(current_room)
 		chest_rooms_count -= 1
 	while chest_rooms_count != 0 and not chest_spawners.is_empty():
@@ -77,7 +97,7 @@ func add_chests() -> void :
 			current_room.max_chest_count = chests_max_count
 			current_room.min_chest_count = chests_min_count
 			current_room.Spawn_chests()
-			chest_spawners.erase(current_room)
+		chest_spawners.erase(current_room)
 		chest_rooms_count -= 1
 			
 func validate_dungeon() -> bool:
@@ -96,25 +116,19 @@ func validate_dungeon() -> bool:
 			return false
 	agent_node.queue_free()
 	return true
-
+func _ready() -> void:
+	healthbarShader = healthBar.material
+	process_mode = Node.PROCESS_MODE_PAUSABLE
 	
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if finished:
+		%Objective.text = "OBJECTIVE FIND THE KEY IN THE CHESTS AND EXIT"
+		var healthcom = get_node("Player").get_node("HealthComponent")
+		if healthbarShader and healthcom:
+			healthbarprog = lerpf(healthbarprog,float(healthcom.health)/float(healthcom.max_health),delta * 10)
+			healthbarShader.set_shader_parameter("fV",healthbarprog)
 		stats = get_node("Player").get_node("StatsComponent")
 		equipement = get_node("Player").get_node("EquipementComponent")
-		%Label.text = """%d FPS (%.2f mspf)
-
-Currently rendering:
-%d objects
-%dK primitive indices
-%d draw calls
-""" % [
-	Engine.get_frames_per_second(),
-	1000.0 / Engine.get_frames_per_second(),
-	RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME),
-	roundi(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) * 0.001),
-	RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
-]
 		var armor : String = ""
 		var weapon : String = ""
 		if equipement.armor_slot != null:
@@ -143,3 +157,13 @@ Currently rendering:
 		armor,
 		weapon
 	]
+
+
+func _on_button_pressed() -> void:
+	%ClickSound.play()
+	_restart()
+
+
+func _on_quit_pressed() -> void:
+	%ClickSound.play()
+	get_tree().quit()

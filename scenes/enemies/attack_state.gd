@@ -9,7 +9,7 @@ func enter() -> void:
 	is_attacking = true
 	cooldown_timer = attack_duration
 	enemy.velocity = Vector3.ZERO
-	
+	%AttackSound.play()
 	if player:
 		enemy.look_at(Vector3(player.global_position.x,enemy.global_position.y,player.global_position.z))
 		

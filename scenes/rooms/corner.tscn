@@ -124,7 +124,7 @@ transform = Transform3D(2.5, 0, 0, 0, 3, 0, 0, 0, 2.5, 0, 0, 0)
 curve = SubResource("Curve3D_hi60j")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="ChestSpawnPoint/Path3D" unique_id=23847324]
-transform = Transform3D(0.049787268, 0, -0.9987549, 0, 1, 0, 0.9987549, 0, 0.049787268, -9.16432, 0, 6.831086)
+transform = Transform3D(0.04978726, 0, -0.9987548, 0, 1, 0, 0.9987548, 0, 0.04978726, -9.16432, 0, 6.831086)
 loop = false
 
-[node name="ChestSpawner" parent="ChestSpawnPoint" unique_id=723211889 instance=ExtResource("5_ddnui")]
+[node name="ChestSpawner" parent="." unique_id=723211889 instance=ExtResource("5_ddnui")]

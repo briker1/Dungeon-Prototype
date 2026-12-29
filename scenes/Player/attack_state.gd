@@ -8,6 +8,7 @@ extends State
 var attack_finished : bool= false
 
 func enter() -> void:
+	%AttackSound.play()
 	attack_finished = false
 	state_machine.animationPlayer.play("Melee_1H_Attack_Slice_Horizontal")
 

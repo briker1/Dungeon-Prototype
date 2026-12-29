@@ -16,8 +16,11 @@ var is_input_allowed : bool
 @onready var camYaw : Node3D = $"Camera/Camera y"
 @onready var camPitch : Node3D = $"Camera/Camera y/Camera x"
 @onready var InventoryCom : InventoryComponent = $InventoryComponent
+@onready var HealthCom : HealthComponent = $HealthComponent
 
-	
+func _ready() -> void:
+	var main = get_parent()
+	HealthCom.died.connect(main._lost)
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		pitch = clamp(pitch - event.relative.y * mouse_sens,-deg_to_rad(max_cam_angle),deg_to_rad(max_cam_angle))
@@ -63,3 +66,4 @@ func _handle_gravity(delta : float) -> void:
 
 func _on_health_component_hurt() -> void:
 	model.scale = Vector3(0.5,1.5,0.5)
+	%hitSound.play()

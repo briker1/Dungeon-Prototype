@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://c4tjul6mkmled" path="res://scenes/room_manager.gd" id="1_o5qli"]
 [ext_resource type="Resource" uid="uid://mm03igmtgwrc" path="res://assets/key.tres" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://do4f7kubjjr5y" path="res://icon.svg" id="3_sugp2"]
+[ext_resource type="Shader" uid="uid://boigkbsdj27x4" path="res://scenes/bottlehealth.gdshader" id="5_tbgi4"]
+[ext_resource type="AudioStream" uid="uid://chre6s5snmfge" path="res://scenes/kauasilbershlachparodes-chutter-click-494024.mp3" id="6_tefeu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sugp2"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -19,10 +21,14 @@ glow_enabled = true
 fog_enabled = true
 fog_light_color = Color(0.36862746, 0.37254903, 0.42745098, 1)
 fog_light_energy = 0.72
-fog_density = 0.0767
+fog_density = 0.0382
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_0wfyh"]
 cell_size = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tefeu"]
+shader = ExtResource("5_tbgi4")
+shader_parameter/fV = 0.0
 
 [node name="main" type="Node" unique_id=1586177422]
 script = ExtResource("1_0wfyh")
@@ -119,5 +125,123 @@ offset_top = -23.0
 offset_right = 40.0
 grow_vertical = 0
 
+[node name="HealthUi" type="ColorRect" parent="Control" unique_id=1355952389]
+unique_name_in_owner = true
+z_index = -4096
+material = SubResource("ShaderMaterial_tefeu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -559.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Objective" type="Label" parent="Control" unique_id=912887470]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+
+[node name="Instructions" type="Label" parent="Control" unique_id=1157434860]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Press E to open inventory"
+
+[node name="WinScreen" type="Control" parent="." unique_id=2116547485]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Win Message" type="Label" parent="WinScreen" unique_id=1214050952]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.5
+offset_top = -11.5
+offset_right = 39.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 110
+text = "YOU WON"
+
+[node name="Control" type="Control" parent="WinScreen" unique_id=1090465732]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="WinScreen" unique_id=1915417737]
+z_index = -9
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.31764707, 0.31764707, 0.31764707, 0.70980394)
+
+[node name="Button" type="Button" parent="WinScreen" unique_id=907966652]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -68.96002
+offset_top = -237.9
+offset_right = 68.95996
+offset_bottom = -177.185
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_position = Vector2(36.555, 0)
+theme_override_font_sizes/font_size = 62
+text = "Restart"
+
+[node name="Quit" type="Button" parent="WinScreen" unique_id=1304006022]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -54.5
+offset_top = -62.0
+offset_right = 54.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 39
+text = "Quit"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1177745030]
+unique_name_in_owner = true
+stream = ExtResource("6_tefeu")
+
 [connection signal="map_is_valid" from="." to="." method="_on_map_is_valid"]
 [connection signal="Map_generated" from="roomManager" to="." method="_on_room_manager_map_generated"]
+[connection signal="pressed" from="WinScreen/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="WinScreen/Quit" to="." method="_on_quit_pressed"]

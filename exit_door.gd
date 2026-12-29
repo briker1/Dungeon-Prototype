@@ -15,7 +15,9 @@ func _on_area_entered(area: Area3D) -> void:
 		$NoKeyMessage.show()
 		$MessageTimer.start()
 	
-
+func _ready() -> void:
+	var main = get_parent().get_parent().get_parent()
+	win.connect(main._win)
 
 func _on_message_timer_timeout() -> void:
 	$NoKeyMessage.hide()

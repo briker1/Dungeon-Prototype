@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://pscqtn70hd8q"]
+
+[ext_resource type="Script" uid="uid://cefvemwiwvf82" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="AudioStream" uid="uid://chre6s5snmfge" path="res://scenes/kauasilbershlachparodes-chutter-click-494024.mp3" id="2_7vrkn"]
+
+[node name="MainMenu" type="Node" unique_id=1218681382]
+script = ExtResource("1_06t4h")
+
+[node name="Control" type="Control" parent="." unique_id=995241403]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="New Game" type="Button" parent="Control" unique_id=507205211]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "New Game"
+
+[node name="Quit" type="Button" parent="Control" unique_id=1903155177]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -52.75
+offset_top = -53.0
+offset_right = 52.75
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Quit"
+
+[node name="Name" type="Label" parent="Control" unique_id=1901854453]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -0.5
+offset_right = 0.5
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 75
+text = "Dungeon Prototype"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1939296518]
+unique_name_in_owner = true
+stream = ExtResource("2_7vrkn")
+
+[connection signal="pressed" from="Control/New Game" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Control/Quit" to="." method="_on_quit_pressed"]

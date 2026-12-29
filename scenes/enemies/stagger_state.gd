@@ -14,7 +14,7 @@ func enter() -> void:
 	enemy.velocity.y = 0.0
 	state_machine.animationPlayer.play("Hit_B",-1,0.8)
 	hurtbox.get_child(0).disabled = true
-	
+	%hitSound.play()
 func physics_update(delta: float) -> void:
 	#if enemy.is_visible_in_tree():
 		#enemy.hide()
