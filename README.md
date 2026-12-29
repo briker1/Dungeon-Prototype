@@ -82,7 +82,7 @@ The main scene is `main_menu.tscn`.
 ## Design Decisions
 
   - **Using Godot:**: I chose Godot because it is lightweight, accessible, and provides the tools I needed for a 3D project. Its node-based architecture and GDScript also made it easier to experiment with different gameplay systems and organize them into reusable components.
-  - **Making a Game:**: I have experimented with different fields, including machine learning and web development, but game development is the one that interests me most. I enjoy examining how mechanics in other games work and figuring out how to implement similar systems myself, especially when it involves finding efficient algorithms and designing interconnected gameplay mechanics.(don't look at my procedual generation algortithm :])
+  - **Making a Game:**: I have experimented with different fields, including machine learning and web development, but game development is the one that interests me most. I enjoy examining how mechanics in other games work and figuring out how to implement similar systems myself, especially when it involves finding efficient algorithms and designing interconnected gameplay mechanics.(don't look at my procedural generation algorithm :])
 
 ## Challenges
 
