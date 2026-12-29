@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c6hrg66gy35ss"]
+
+[ext_resource type="PackedScene" uid="uid://wf1q0ouu711h" path="res://assets/models/corridor-wide-corner.glb" id="1_svgnf"]
+[ext_resource type="Material" uid="uid://ye53vssd1wwx" path="res://assets/models/Roomsdefault.tres" id="2_xhycg"]
+
+[node name="corridor-wide-corner2" unique_id=1360427463 instance=ExtResource("1_svgnf")]
+
+[node name="corridor-wide-corner" parent="." index="0" unique_id=1068204987]
+material_override = ExtResource("2_xhycg")

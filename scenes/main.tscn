@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yesjs7ixkfo3" path="res://scenes/main.gd" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://c4tjul6mkmled" path="res://scenes/room_manager.gd" id="1_o5qli"]
+[ext_resource type="Resource" uid="uid://mm03igmtgwrc" path="res://assets/key.tres" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://do4f7kubjjr5y" path="res://icon.svg" id="3_sugp2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sugp2"]
@@ -17,6 +18,7 @@ sky = SubResource("Sky_jyhfs")
 glow_enabled = true
 fog_enabled = true
 fog_light_color = Color(0.36862746, 0.37254903, 0.42745098, 1)
+fog_light_energy = 0.72
 fog_density = 0.0767
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_0wfyh"]
@@ -25,6 +27,8 @@ cell_size = 1.5
 [node name="main" type="Node" unique_id=1586177422]
 script = ExtResource("1_0wfyh")
 enemy_to_rooms_perc = 30
+chests_to_rooms_perc = 50
+key_item = ExtResource("2_jyhfs")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2090146024]
 environment = SubResource("Environment_tbgi4")

@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://dtcqplk8rw0lu"]
 
 [ext_resource type="Script" uid="uid://cujp64lnev6ly" path="res://scenes/Components/world_item.gd" id="1_o2yud"]
-[ext_resource type="Script" uid="uid://b3k83qdbn0f43" path="res://scenes/Components/item.gd" id="2_763nv"]
 [ext_resource type="Shader" uid="uid://clnwhuv1txgeu" path="res://scenes/Components/world_item2.gdshader" id="3_164tf"]
 [ext_resource type="Texture2D" uid="uid://srk54e18xan1" path="res://assets/models/Pouch_0.png" id="3_h8lvm"]
 [ext_resource type="Texture2D" uid="uid://diubwdqihdidg" path="res://assets/models/Pouch_1.png" id="4_763nv"]
@@ -9,10 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://1h6rybkolsxd" path="res://assets/models/Pouch_3.png" id="6_r3yci"]
 [ext_resource type="Texture2D" uid="uid://c7uypcsb2x8j3" path="res://assets/models/Pouch_4.png" id="7_l6ckm"]
 [ext_resource type="Texture2D" uid="uid://bw8apanqgy4d2" path="res://assets/models/Pouch_5.png" id="8_57asq"]
-
-[sub_resource type="Resource" id="Resource_h8lvm"]
-script = ExtResource("2_763nv")
-metadata/_custom_type_script = "uid://b3k83qdbn0f43"
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jd7vi"]
 
@@ -448,7 +443,6 @@ shader_parameter/merge_depth_range = 10.0
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_o2yud")
-resource_refrence = SubResource("Resource_h8lvm")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1310067564]
 shape = SubResource("SphereShape3D_jd7vi")

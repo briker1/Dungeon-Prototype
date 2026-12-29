@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bgt8a4pceek21"]
+
+[ext_resource type="PackedScene" uid="uid://boswvdyvaylhu" path="res://scenes/new folder/template-floor-detail.glb" id="1_5rxu5"]
+[ext_resource type="Material" uid="uid://ye53vssd1wwx" path="res://assets/models/Roomsdefault.tres" id="2_cmiy3"]
+
+[node name="template-floor-detail2" unique_id=1656297049 instance=ExtResource("1_5rxu5")]
+
+[node name="template-floor-detail" parent="." index="0" unique_id=894672576]
+material_override = ExtResource("2_cmiy3")

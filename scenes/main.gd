@@ -2,12 +2,16 @@ extends Node
 
 @export var playerScene : PackedScene = load("res://scenes/Player/player.tscn")
 @export_range(1,100) var enemy_to_rooms_perc : int
+@export_range(1,100) var chests_to_rooms_perc : int
 var stats : StatsComponent
 var equipement : EquipementComponent
 var finished : bool = false
 var attempts := 0
 @export var enemy_max_count : int = 0
 @export var enemy_min_count : int = 0
+@export var chests_max_count : int = 0
+@export var chests_min_count : int = 0
+@export var key_item : item
 
 signal map_is_valid
 
@@ -39,13 +43,14 @@ func _on_map_is_valid() -> void:
 	var spawnPoint = $roomManager/rooms/SpawnPoint
 	var PlayerNode = playerScene.instantiate()
 	add_enemies()
-	PlayerNode.position = spawnPoint.position 
+	add_chests()
+	PlayerNode.position = spawnPoint.position
 	add_child.call_deferred(PlayerNode)
 	$Loading.hide()
 
 func add_enemies() -> void :
 	var enemy_spawners = get_tree().get_nodes_in_group("enemySpawner")
-	var enemy_rooms_count = enemy_spawners.size() * enemy_to_rooms_perc / 100 
+	var enemy_rooms_count = enemy_spawners.size() * enemy_to_rooms_perc / 100
 	var current_room
 	while enemy_rooms_count != 0 and not enemy_spawners.is_empty():
 		current_room = enemy_spawners.pick_random()
@@ -55,6 +60,25 @@ func add_enemies() -> void :
 			current_room.Spawn_enemies()
 			enemy_spawners.erase(current_room)
 			enemy_rooms_count -= 1
+func add_chests() -> void :
+	var chest_spawners = get_tree().get_nodes_in_group("chestSpawner")
+	var chest_rooms_count = chest_spawners.size() * 1
+	var current_room
+	current_room = chest_spawners.pick_random()
+	if current_room.owner.can_have_enemies and current_room:
+		current_room.max_chest_count = chests_max_count
+		current_room.min_chest_count = chests_min_count
+		current_room.Spawn_chests(key_item)
+		chest_spawners.erase(current_room)
+		chest_rooms_count -= 1
+	while chest_rooms_count != 0 and not chest_spawners.is_empty():
+		current_room = chest_spawners.pick_random()
+		if current_room.owner.can_have_enemies:
+			current_room.max_chest_count = chests_max_count
+			current_room.min_chest_count = chests_min_count
+			current_room.Spawn_chests()
+			chest_spawners.erase(current_room)
+		chest_rooms_count -= 1
 			
 func validate_dungeon() -> bool:
 	var spawnPoint = $roomManager/rooms/SpawnPoint
@@ -99,23 +123,23 @@ Currently rendering:
 			weapon = equipement.weapon_slot.item_name
 		%Label2.text = """
 
-STATS:
-%d ATTACK
-%d HEALTH
-%d DEFENSE
-%d MANA
-%f SPEED
-%d STAMINA
-EQUIPEMENT:
-%s ARMOR
-%s WEAPON
-""" % [
-	stats.total_attack,
-	stats.total_health,
-	stats.total_defense,
-	stats.total_mana,
-	stats.total_speed,
-	stats.total_stamina,
-	armor,
-	weapon
-]
+	STATS:
+	%d ATTACK
+	%d HEALTH
+	%d DEFENSE
+	%d MANA
+	%f SPEED
+	%d STAMINA
+	EQUIPEMENT:
+	%s ARMOR
+	%s WEAPON
+	""" % [
+		stats.total_attack,
+		stats.total_health,
+		stats.total_defense,
+		stats.total_mana,
+		stats.total_speed,
+		stats.total_stamina,
+		armor,
+		weapon
+	]

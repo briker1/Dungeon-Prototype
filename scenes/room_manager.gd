@@ -7,11 +7,12 @@ extends Node3D
 
 @onready var rooms_start_pos = $rooms
 @onready var spawn_point_scene = load("res://scenes/spawn_point.tscn")
+@onready var EndDoor_Scene = load("res://scenes/exit_door.tscn")
+@onready var room_scenes : Array = _room_loader(rooms_folder,"tscn")
 
 signal Map_generated
 
 @export var rooms_folder : String = "res://scenes/rooms/"
-var room_scenes : Array
 var branch_candidates : Array
 var rng = RandomNumberGenerator.new()
 var attempts = 0
@@ -40,7 +41,7 @@ func _ready() -> void:
 	branch_candidates.clear()
 	startRoomPos = Vector2i.ZERO
 	#resource loading 
-	room_scenes = _room_loader(rooms_folder,"tscn")
+	
 	_dungeon_builder()
 	_print_dungeon()
 	_map_translation()
@@ -144,6 +145,12 @@ func _map_translation() -> void:
 							if room.current_direction == needed_room:
 								room.position = Vector3(current_position.x,0,current_position.y)
 								room_placed = true
+								if dungeon[x][y] == "E":
+									var endDoor = EndDoor_Scene.instantiate()
+									endDoor.position = room.position
+									if i % 2 == 0 : 
+										endDoor.rotate_y(PI / 2)
+									rooms_start_pos.add_child(endDoor)
 								if dungeon[x][y] == "S":
 									var spawnPoint = spawn_point_scene.instantiate()
 									spawnPoint.position = room.position
@@ -162,8 +169,7 @@ func _map_translation() -> void:
 					if not room_placed:
 						room.free()
 				current_position.y += ROOMOFFSET
-			current_position.x += ROOMOFFSET
-		
+			current_position.x += ROOMOFFSET		
 		
 func _neighbors_detection(Current_room : Vector2i) -> Vector4i:
 	var check_direction : Vector2i = Vector2i(0,1)
@@ -172,7 +178,7 @@ func _neighbors_detection(Current_room : Vector2i) -> Vector4i:
 	var neighbor_pos : Vector4i = Vector4i(1,0,0,0)
 	for i in 4:
 		next_room = Current_room + check_direction
-		if room_neigbors.x + room_neigbors.y + room_neigbors.z + room_neigbors.w < 2 or randf() < 0.50:
+		if room_neigbors.x + room_neigbors.y + room_neigbors.z + room_neigbors.w < 2 or randf() < 0.70:
 			if not (next_room.x >= _dimensions.x or next_room.x < 0 or next_room.y >= _dimensions.y or next_room.y < 0) and str(dungeon[next_room.x][next_room.y]) != str(roomtypes.EMPTY) and (dungeon[next_room.x][next_room.y] in [dungeon[Current_room.x][Current_room.y],"C","S"] or dungeon[Current_room.x][Current_room.y] == "C"):
 				room_neigbors += neighbor_pos
 		neighbor_pos = Vector4i(neighbor_pos.w,neighbor_pos.x,neighbor_pos.y,neighbor_pos.z)

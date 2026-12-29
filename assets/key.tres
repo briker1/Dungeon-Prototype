@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="item" format=3 uid="uid://mm03igmtgwrc"]
+
+[ext_resource type="Script" uid="uid://b3k83qdbn0f43" path="res://scenes/Components/item.gd" id="1_chexa"]
+
+[resource]
+script = ExtResource("1_chexa")
+item_name = "Key"
+quantity = 1
+rarity = 4
+metadata/_custom_type_script = "uid://b3k83qdbn0f43"

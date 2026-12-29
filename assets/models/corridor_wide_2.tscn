@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://w5vuw2rif5uk"]
+
+[ext_resource type="PackedScene" uid="uid://e6di305t42kw" path="res://assets/models/corridor-wide.glb" id="1_b8rsm"]
+[ext_resource type="Material" uid="uid://ye53vssd1wwx" path="res://assets/models/Roomsdefault.tres" id="2_rs2gk"]
+
+[node name="corridor-wide2" unique_id=57455956 instance=ExtResource("1_b8rsm")]
+
+[node name="corridor-wide" parent="." index="0" unique_id=1027598073]
+material_override = ExtResource("2_rs2gk")

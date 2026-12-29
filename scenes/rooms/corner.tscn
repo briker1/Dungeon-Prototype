@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ci323y084rd44" path="res://scenes/rooms/corner.gd" id="1_b6phs"]
 [ext_resource type="Texture2D" uid="uid://8vn8nvk4ogou" path="res://assets/models/texture_01.png" id="2_b6phs"]
+[ext_resource type="PackedScene" uid="uid://c6hrg66gy35ss" path="res://corridor_wide_corner_2.tscn" id="4_ddnui"]
 [ext_resource type="PackedScene" uid="uid://bmvp7l0tfd4kq" path="res://scenes/enemies/enemy_spawner.tscn" id="4_hi60j"]
+[ext_resource type="PackedScene" uid="uid://burg5ha3r45k5" path="res://scenes/Components/chest_spawner.tscn" id="5_ddnui"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qslri"]
 albedo_texture = ExtResource("2_b6phs")
@@ -47,6 +49,13 @@ _data = {
 }
 point_count = 4
 
+[sub_resource type="Curve3D" id="Curve3D_hi60j"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -9.16432, 0, 6.831086, 0, 0, 0, 0, 0, 0, 1.9397309, 0, 6.2775574, 0, 0, 0, 0, 0, 0, 3.8646595, 0, 4.267077, 0, 0, 0, 0, 0, 0, 6.3456793, 0, 2.727133, 0, 0, 0, 0, 0, 0, 6.474004, 0, -9.378525),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
 [node name="corner" type="StaticBody3D" unique_id=1550862403]
 collision_layer = 4
 collision_mask = 0
@@ -56,14 +65,17 @@ script = ExtResource("1_b6phs")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="corridor-wide-corner2" unique_id=33552911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
 mesh = SubResource("BoxMesh_jd7vi")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="corridor-wide-corner2" unique_id=517855411]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 10, 4.5, -0.5)
+visible = false
 mesh = SubResource("BoxMesh_pil7c")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="corridor-wide-corner2" unique_id=1386178294]
 transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.494, 4.5, 10)
+visible = false
 mesh = SubResource("BoxMesh_pil7c")
 
 [node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="corridor-wide-corner2" unique_id=912699315]
@@ -102,3 +114,17 @@ curve = SubResource("Curve3D_pil7c")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="RoomWaypoints/Path3D" unique_id=737925610 groups=["Waypoints"]]
 transform = Transform3D(-0.6913831, 0, 0.72248834, 0, 1, 0, -0.72248834, 0, -0.6913831, 7.7088895, 0, -7.2991567)
+
+[node name="corridor-wide-corner3" parent="." unique_id=1360427463 instance=ExtResource("4_ddnui")]
+transform = Transform3D(2.5, 0, 0, 0, 3, 0, 0, 0, 2.5, 0, 0, 0)
+
+[node name="ChestSpawnPoint" type="Node3D" parent="." unique_id=1880764152]
+
+[node name="Path3D" type="Path3D" parent="ChestSpawnPoint" unique_id=844718554]
+curve = SubResource("Curve3D_hi60j")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="ChestSpawnPoint/Path3D" unique_id=23847324]
+transform = Transform3D(0.049787268, 0, -0.9987549, 0, 1, 0, 0.9987549, 0, 0.049787268, -9.16432, 0, 6.831086)
+loop = false
+
+[node name="ChestSpawner" parent="ChestSpawnPoint" unique_id=723211889 instance=ExtResource("5_ddnui")]

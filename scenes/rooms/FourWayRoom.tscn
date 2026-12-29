@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://wp4d73ylin3a" path="res://scenes/rooms/test_room.gd" id="1_fn815"]
 [ext_resource type="Texture2D" uid="uid://8vn8nvk4ogou" path="res://assets/models/texture_01.png" id="2_hqiek"]
+[ext_resource type="PackedScene" uid="uid://deaoojaab7p5t" path="res://corridor_wide_intersection_2.tscn" id="4_xjpui"]
 [ext_resource type="PackedScene" uid="uid://bmvp7l0tfd4kq" path="res://scenes/enemies/enemy_spawner.tscn" id="7_c0auq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_t40m5"]
@@ -64,8 +65,12 @@ transform = Transform3D(-0.6913831, 0, 0.72248834, 0, 1, 0, -0.72248834, 0, -0.6
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1644869805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
 mesh = SubResource("BoxMesh_t40m5")
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="." unique_id=1169669005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 occluder = SubResource("BoxOccluder3D_jd7vi")
+
+[node name="corridor-wide-intersection2" parent="." unique_id=83103597 instance=ExtResource("4_xjpui")]
+transform = Transform3D(2.5, 0, 0, 0, 3, 0, 0, 0, 2.5, 0, 0, 0)

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://deaoojaab7p5t"]
+
+[ext_resource type="PackedScene" uid="uid://b3bj8l1viubty" path="res://assets/models/corridor-wide-intersection.glb" id="1_tgrrn"]
+[ext_resource type="Material" uid="uid://ye53vssd1wwx" path="res://assets/models/Roomsdefault.tres" id="2_uic2l"]
+
+[node name="corridor-wide-intersection2" unique_id=83103597 instance=ExtResource("1_tgrrn")]
+
+[node name="corridor-wide-intersection" parent="." index="0" unique_id=574472365]
+material_override = ExtResource("2_uic2l")

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://burg5ha3r45k5"]
 
 [ext_resource type="Script" uid="uid://06cvyr2ux1pl" path="res://scenes/rooms/chest_spawner.gd" id="1_owlbo"]
-[ext_resource type="PackedScene" uid="uid://c54fmvhpf2pnu" path="res://scenes/items/item_randomizer.tscn" id="2_7kye0"]
+[ext_resource type="PackedScene" uid="uid://dtcqplk8rw0lu" path="res://scenes/Components/world_item.tscn" id="2_7kye0"]
+[ext_resource type="PackedScene" uid="uid://coqjy284iubv" path="res://scenes/items/chest.tscn" id="2_8leey"]
 
-[node name="ChestSpawner" type="Node" unique_id=723211889]
+[node name="ChestSpawner" type="Node" unique_id=723211889 groups=["chestSpawner"]]
 script = ExtResource("1_owlbo")
-
-[node name="itemRandomizer" parent="." unique_id=1248272150 instance=ExtResource("2_7kye0")]
+item_scene = ExtResource("2_7kye0")
+chest_scene = ExtResource("2_8leey")

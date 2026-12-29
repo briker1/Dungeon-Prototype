@@ -1,7 +1,7 @@
 extends Area3D
 
 @onready var chest_top := $MeshInstance3D2
-@export var assigned_item : PackedScene
+var assigned_item : WorldItem
 @export var ItemGenerator : ItemRandomizer
 var opened : bool = false
 
@@ -14,7 +14,7 @@ func _on_area_entered(area: Area3D) -> void:
 		tween.parallel().tween_property(chest_top,"position",Vector3(0,0.8,0.8),1.0)
 		if not assigned_item:
 			assigned_item = ItemGenerator.create_item()
-		var new_item = assigned_item.instantiate()
+		var new_item = assigned_item
 		add_child(new_item)
 		new_item.position += Vector3(0,0,0)
 		new_item.collision.disabled = true

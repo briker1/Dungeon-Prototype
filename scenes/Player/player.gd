@@ -15,6 +15,7 @@ var is_input_allowed : bool
 @onready var Ui_manager := $"Ui manager"
 @onready var camYaw : Node3D = $"Camera/Camera y"
 @onready var camPitch : Node3D = $"Camera/Camera y/Camera x"
+@onready var InventoryCom : InventoryComponent = $InventoryComponent
 
 	
 func _input(event: InputEvent) -> void:
