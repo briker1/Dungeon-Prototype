@@ -1,6 +1,6 @@
 # Dungeon Prototype
 
-A third-person dungeon action prototype built with **Godot 4**. It combines procedural dungeon generation, melee combat, enemy AI, loot, equipment, an inventory, health and stats, and a key-and-exit objective.
+A third-person dungeon action prototype built with **Godot 4.8**. It combines procedural dungeon generation, melee combat, enemy AI, loot, equipment, an inventory, health and stats, and a key-and-exit objective.
 
 ## Features
 
@@ -58,4 +58,4 @@ The main scene is `main_menu.tscn`.
 3. Enemies and chests are placed according to the dungeon configuration.
 4. Explore the dungeon, defeat enemies, open chests, and collect loot.
 5. Use the collected key to open the exit door.
-6. Reach the open exit to win, or lose all health and return to the result screen.
+6. Reach the open exit to win, or lose all health and return to the death screen.
